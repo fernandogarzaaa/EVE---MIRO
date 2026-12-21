@@ -39,4 +39,5 @@ Domain labels (worst deciding target):
 
 - **typhoon_evacuation_swarm** (MiroFish/OASIS agents reacting to a typhoon warning on simulated social platforms): No public outcome series (evacuation counts, congestion) is ingested to score the swarm against, and no live end-to-end run has been recorded.
 - **politics** (election and public-opinion scenarios): No free, reliable outcome feed is wired in. Without outcomes and a reference (for example a polling average) a political simulation cannot be scored.
+- **funnel** (funnelsim: customer-funnel scenarios for a post-job SMS loop and speed-to-lead): Projection only. Its baseline figures come from a proposal, not from observed outcomes, so there is nothing yet to score it against. It becomes verifiable once real funnel results (reviews, opt-outs, bookings) are recorded.
 - **eve_experience_validation** (EVE's judgement of which simulated experiences are worth keeping): Heuristic selection with no observed ground truth in this loop.

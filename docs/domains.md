@@ -141,6 +141,7 @@ them against outcomes. Treat them as illustrations.
 | What | Why it is not verified |
 |---|---|
 | Typhoon evacuation swarm (MiroFish/OASIS agents on simulated social platforms) | No public outcome series is ingested to score it against, and no live end-to-end run has been recorded. Its weather series are copied from the observed input. |
+| Funnel (`funnelsim`: post-job SMS loop, speed-to-lead) | Projection only. Baseline figures come from a proposal, not observed outcomes. Verifiable once real funnel results are recorded. |
 | Politics (elections, public opinion) | No free, reliable outcome feed is wired in. A political simulation needs outcomes and a reference such as a polling average before it can be scored. |
 | EVE experience selection | A heuristic with no observed ground truth in this loop. |
 

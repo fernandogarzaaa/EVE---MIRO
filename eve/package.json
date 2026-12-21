@@ -76,7 +76,7 @@
     "url": "git+https://github.com/fernandogarzaaa/experience-validation-engine.git"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": ">=0.30.0 <1.0.0",
+    "@anthropic-ai/sdk": ">=0.30.0 <2.0.0",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "playwright": "^1.40.0",
     "pngjs": "^7.0.0",

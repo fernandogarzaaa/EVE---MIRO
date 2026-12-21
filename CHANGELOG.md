@@ -46,6 +46,9 @@ proper scoring rules, and reports what each one earned. See
 - `.github/workflows/weekly-verify.yml`: the weekly ledger, domain
   verification and trust board run in CI and open a data-only PR.
 - `docs/research.md`: related work and how it shaped the design.
+- **FunnelSim** (#58): agent-based funnel scenarios for a post-job SMS
+  loop and a speed-to-lead experiment, `eve-miro funnel-sim`. Projection
+  only; listed on the trust board as not verified.
 
 ### Changed
 
@@ -57,6 +60,13 @@ proper scoring rules, and reports what each one earned. See
   trust.
 - Merged the open trust-loop fix (PR #87): mid fallback, calibrated
   population, per-week seeds.
+- MiroFish backend migrated from zep-cloud 3.30.0 to 4.0.0 (#73); the
+  root `engines` extra now pins the same version.
+- Dependencies: `@anthropic-ai/sdk` range widened to `<2.0.0` (lock at
+  1.19.0), playwright 1.65.2, `@types/node`, `@vitest/coverage-v8` in
+  `eve/`; vue 3.5.47, vue-router 5.6.1, vue-i18n 11.4.27, d3 7.9.2,
+  vite 8.4.2 in `mirofish/frontend`; concurrently 10.1.0 in `mirofish`;
+  `duckdb` range widened to `<3` (suite passes on 2.0.1).
 
 ### Fixed
 
@@ -88,8 +98,10 @@ proper scoring rules, and reports what each one earned. See
   first holdout run; the market grounding was selected twice. Each case
   is documented where the result is reported.
 - 37 independent dates for the market holdout is a small sample.
-- The LLM swarm (MiroFish/OASIS), politics and EVE's experience
-  selection remain unverified and are listed as such.
+- The LLM swarm (MiroFish/OASIS), the funnel simulator, politics and
+  EVE's experience selection remain unverified and are listed as such.
+- The zep-cloud 4 migration is covered by the backend's contract tests
+  against the real SDK; no call was made to a live Zep Cloud account.
 
 ## [1.1.1] - 2026-10-13
 

@@ -51,6 +51,15 @@ UNVERIFIED: tuple[dict[str, str], ...] = (
         ),
     },
     {
+        "domain": "funnel",
+        "what": "funnelsim: customer-funnel scenarios for a post-job SMS loop and speed-to-lead",
+        "why_unverified": (
+            "Projection only. Its baseline figures come from a proposal, not from "
+            "observed outcomes, so there is nothing yet to score it against. It becomes "
+            "verifiable once real funnel results (reviews, opt-outs, bookings) are recorded."
+        ),
+    },
+    {
         "domain": "eve_experience_validation",
         "what": "EVE's judgement of which simulated experiences are worth keeping",
         "why_unverified": "Heuristic selection with no observed ground truth in this loop.",
