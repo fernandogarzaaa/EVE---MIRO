@@ -1,0 +1,78 @@
+{
+  "prereg": "experiments/market/grounding_prereg_v2.json",
+  "selected": {
+    "weight": 0.5,
+    "trail": 20,
+    "long": 504,
+    "volvol_scale": 0.75
+  },
+  "selection_target": "realized_vol",
+  "period": {
+    "start": "2019-01-01",
+    "end": "2023-12-31"
+  },
+  "grid": [
+    {
+      "weight": 0.5,
+      "volvol_scale": 0.0,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.09646501539587696,
+        "max_drawdown": 0.0311321689659657,
+        "terminal_return": 0.042648606532841755
+      },
+      "coverage80": {
+        "realized_vol": 0.18548387096774194,
+        "max_drawdown": 0.47580645161290325,
+        "terminal_return": 0.8790322580645161
+      }
+    },
+    {
+      "weight": 0.5,
+      "volvol_scale": 0.25,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.08114703339701293,
+        "max_drawdown": 0.029059244738961643,
+        "terminal_return": 0.042221363959584625
+      },
+      "coverage80": {
+        "realized_vol": 0.4112903225806452,
+        "max_drawdown": 0.532258064516129,
+        "terminal_return": 0.8548387096774194
+      }
+    },
+    {
+      "weight": 0.5,
+      "volvol_scale": 0.5,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.06261880125231511,
+        "max_drawdown": 0.02547738135603392,
+        "terminal_return": 0.04196768187922881
+      },
+      "coverage80": {
+        "realized_vol": 0.7620967741935484,
+        "max_drawdown": 0.657258064516129,
+        "terminal_return": 0.8104838709677419
+      }
+    },
+    {
+      "weight": 0.5,
+      "volvol_scale": 0.75,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.057561797605073586,
+        "max_drawdown": 0.02290485098867322,
+        "terminal_return": 0.042140940519929185
+      },
+      "coverage80": {
+        "realized_vol": 0.9435483870967742,
+        "max_drawdown": 0.7903225806451613,
+        "terminal_return": 0.7379032258064516
+      }
+    }
+  ],
+  "generated_at": "2026-12-21T02:54:09.172369+00:00",
+  "note": "Selected on pre-holdout windows only. Frozen: the holdout backtest reads this file."
+}

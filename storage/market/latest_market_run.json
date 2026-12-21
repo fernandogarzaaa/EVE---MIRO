@@ -1,9 +1,9 @@
 {
-  "scenario": "vol_spike_001",
+  "scenario": "baseline_001",
   "hours": 480,
   "seeds": [
-    202411,
-    202412
+    202652,
+    202653
   ],
   "symbols": [
     "AAPL"
@@ -11,42 +11,42 @@
   "cutoff": "2026-11-19T05:00:00+00:00",
   "t1_bars_per_symbol": 20,
   "alignment": {
-    "scenario_id": "vol_spike_001",
-    "scenario_class": "volatility_spike",
+    "scenario_id": "baseline_001",
+    "scenario_class": "baseline",
     "n_seeds": 2,
     "symbols": {
       "AAPL": {
         "symbol": "AAPL",
         "n_points": 20,
-        "ks_statistic": 0.473684,
-        "ks_pvalue": 0.018105,
-        "return_mae": 0.091634,
-        "vol_path_mae": 1.611804,
-        "sim_drawdown": -0.488868,
+        "ks_statistic": 0.157895,
+        "ks_pvalue": 0.956292,
+        "return_mae": 0.016949,
+        "vol_path_mae": 0.092402,
+        "sim_drawdown": -0.075427,
         "obs_drawdown": -0.089167,
-        "drawdown_error": 0.399701,
-        "symbol_score": 0.175439,
+        "drawdown_error": 0.01374,
+        "symbol_score": 0.694933,
         "sim_daily": [
-          339.4507,
-          366.7158,
-          337.6927,
-          281.9505,
-          325.0295,
-          252.9855,
-          246.7032,
-          312.7512,
-          288.8006,
-          283.6489,
-          284.2925,
-          251.2802,
-          226.958,
-          234.7122,
-          219.7268,
-          221.9942,
-          187.4402,
-          215.2938,
-          217.3354,
-          223.4236
+          351.994,
+          355.2914,
+          353.539,
+          348.977,
+          348.2641,
+          350.8919,
+          364.5271,
+          367.8317,
+          363.5572,
+          353.4669,
+          350.0253,
+          351.5997,
+          355.3411,
+          363.6465,
+          361.7001,
+          355.3625,
+          352.1872,
+          349.0145,
+          340.0873,
+          343.0452
         ],
         "obs_daily": [
           342.56,
@@ -73,118 +73,698 @@
       }
     },
     "skipped_symbols": [],
-    "aggregate_score": 0.175439,
+    "aggregate_score": 0.694933,
     "notes": "1 aligned, 0 skipped (none); scores measure calibration against one realized path, not predictive power."
   },
   "trust": {
+    "baseline": {
+      "scenario_class": "baseline",
+      "recommendation": "DO_NOT_USE",
+      "score": 0.007477068314501789,
+      "score_meaning": "CRPS skill on max drawdown vs the best naive reference (0 = tie)",
+      "n_alignments": 1,
+      "basis": "holdout_backtest",
+      "describe": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes. Basis: walk-forward backtest, holdout split 2024-01-01..2026-12-18. Live ledger: 1 of 20 origin dates needed to decide alone.",
+      "notes": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes"
+    },
     "sell_shock": {
       "scenario_class": "sell_shock",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.182381,
-      "mean_ks_statistic": 0.526316,
-      "score": 0.1895,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.1824",
-      "describe": "for scenario class sell_shock, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": -0.015693237520664205,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator -0.02). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "volatility_spike": {
       "scenario_class": "volatility_spike",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.447573,
-      "mean_ks_statistic": 0.478469,
-      "score": 0.2086,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4476",
-      "describe": "for scenario class volatility_spike, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": -0.03316478927448263,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator -0.03). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "rate_shock": {
       "scenario_class": "rate_shock",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.386344,
-      "mean_ks_statistic": 0.614833,
-      "score": 0.1541,
-      "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.3863",
-      "describe": "for scenario class rate_shock, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "recommendation": "CAUTION",
+      "score": 0.42398063330061386,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "DESCRIBES_EVENTS",
+      "describe": "stress template, verified only on windows where such an event happened: DESCRIBES_EVENTS over 40 events (drawdown skill vs no-shock simulator +0.42). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "earn_gap_down": {
       "scenario_class": "earn_gap_down",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.545605,
-      "mean_ks_statistic": 0.526316,
-      "score": 0.1895,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.5456",
-      "describe": "for scenario class earn_gap_down, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": 0.01444640600220004,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator +0.01). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "earn_gap_snapback": {
       "scenario_class": "earn_gap_snapback",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.420439,
-      "mean_ks_statistic": 0.473684,
-      "score": 0.2105,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4204",
-      "describe": "for scenario class earn_gap_snapback, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": 0.045382099770512,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 37,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 37 events (drawdown skill vs no-shock simulator +0.05). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "sector_flash": {
       "scenario_class": "sector_flash",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.431154,
-      "mean_ks_statistic": 0.473684,
-      "score": 0.2105,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4312",
-      "describe": "for scenario class sector_flash, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": 0.0474180751768325,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator +0.05). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "macro_slide": {
       "scenario_class": "macro_slide",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.450206,
-      "mean_ks_statistic": 0.631579,
-      "score": 0.1474,
-      "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4502",
-      "describe": "for scenario class macro_slide, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
-    },
-    "baseline": {
-      "scenario_class": "baseline",
-      "n_alignments": 0,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": null,
-      "mean_ks_statistic": null,
-      "score": 0.0,
-      "recommendation": "DO_NOT_USE",
-      "notes": "no alignments recorded for this scenario class; do not trust it",
-      "describe": "for scenario class baseline, over 0 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 0)."
+      "recommendation": "CAUTION",
+      "score": 0.3176668966140259,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "DESCRIBES_EVENTS",
+      "describe": "stress template, verified only on windows where such an event happened: DESCRIBES_EVENTS over 40 events (drawdown skill vs no-shock simulator +0.32). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     }
   },
-  "disclaimer": "SIMULATED. Scenario calibration against one realized window, not a forecast of market prices. Trust scores are per scenario class from the accumulation ledger.",
-  "generated_at": "2026-12-21T00:58:10.879464+00:00",
-  "accumulation_week": "2026-W52",
-  "jev_relevance": {
-    "sell_shock": 0.24333333333333332,
-    "volatility_spike": 0.2833333333333333,
-    "rate_shock": 0.31,
-    "earn_gap_down": 0.12666666666666668,
-    "earn_gap_snapback": 0.22,
-    "sector_flash": 0.20666666666666667,
-    "macro_slide": 0.27
+  "disclaimer": "SIMULATED. One baseline path next to the realized window, for the eye only. Trust comes from scored ensembles against naive references, not from this picture. Not a forecast of market prices.",
+  "generated_at": "2026-12-21T03:08:43.221255+00:00",
+  "skill": {
+    "decided_by": "holdout_backtest",
+    "live": {
+      "scenario_class": "baseline",
+      "model": "sim_v2_grounded",
+      "recommendation": "DO_NOT_USE",
+      "reason": "decided by realized_vol: insufficient evidence: 1 origin dates, need 20",
+      "targets": {
+        "realized_vol": {
+          "target": "realized_vol",
+          "recommendation": "DO_NOT_USE",
+          "reason": "insufficient evidence: 1 origin dates, need 20",
+          "n_dates": 1,
+          "mean_crps": 0.05885150000000001,
+          "coverage80": 1.0,
+          "best_reference": "gbm_trailing",
+          "skill_vs_best_reference": -0.6011290596837273,
+          "p_better": null,
+          "p_worse": null
+        },
+        "max_drawdown": {
+          "target": "max_drawdown",
+          "recommendation": "DO_NOT_USE",
+          "reason": "insufficient evidence: 1 origin dates, need 20",
+          "n_dates": 1,
+          "mean_crps": 0.01591625,
+          "coverage80": 1.0,
+          "best_reference": "gbm_trailing",
+          "skill_vs_best_reference": -0.4621179064373149,
+          "p_better": null,
+          "p_worse": null
+        },
+        "terminal_return": {
+          "target": "terminal_return",
+          "recommendation": "DO_NOT_USE",
+          "reason": "insufficient evidence: 1 origin dates, need 20",
+          "n_dates": 1,
+          "mean_crps": 0.01916725,
+          "coverage80": 1.0,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": 0.11328414137675791,
+          "p_better": null,
+          "p_worse": null
+        }
+      },
+      "evidence": "live weekly ledger (overlapping windows, Newey-West lag 3)"
+    },
+    "live_origin_dates": 1,
+    "holdout_backtest": {
+      "scenario_class": "baseline",
+      "model": "sim_v2_grounded",
+      "recommendation": "DO_NOT_USE",
+      "reason": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes",
+      "targets": {
+        "realized_vol": {
+          "target": "realized_vol",
+          "recommendation": "DO_NOT_USE",
+          "reason": "miscalibrated: 80% interval covered 96% of outcomes",
+          "n_dates": 37,
+          "mean_crps": 0.046740655041521056,
+          "coverage80": 0.9594594594594594,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": -0.04198034674739359,
+          "p_better": 0.7377421476689212,
+          "p_worse": 0.2622578523310788
+        },
+        "max_drawdown": {
+          "target": "max_drawdown",
+          "recommendation": "CAUTION",
+          "reason": "not distinguishable from climatology (skill +0.01)",
+          "n_dates": 37,
+          "mean_crps": 0.01718746174602972,
+          "coverage80": 0.8581081081081081,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": 0.007477068314501789,
+          "p_better": 0.4391738565932455,
+          "p_worse": 0.5608261434067545
+        },
+        "terminal_return": {
+          "target": "terminal_return",
+          "recommendation": "CAUTION",
+          "reason": "not distinguishable from climatology (skill -0.02)",
+          "n_dates": 37,
+          "mean_crps": 0.030099980972007914,
+          "coverage80": 0.8175675675675675,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": -0.021294781080653635,
+          "p_better": 0.6821468986241541,
+          "p_worse": 0.3178531013758459
+        }
+      },
+      "evidence": "walk-forward backtest, holdout split 2024-01-01..2026-12-18"
+    },
+    "holdout_backtest_period": {
+      "start": "2024-01-01",
+      "end": "2026-12-18"
+    }
   },
-  "jev_note": "Jev scores are a weak signal for attention only, not evidence. Trust scores come from the empirical alignment ledger."
+  "forecast": {
+    "origin": "2026-11-19",
+    "window_end": "2026-12-18",
+    "horizon": 20,
+    "members": 50,
+    "tickers": {
+      "AAPL": {
+        "origin": "2026-11-19",
+        "window_end": "2026-12-18",
+        "grounded_vol_daily": 0.017614,
+        "models": {
+          "climatology": {
+            "realized_vol": {
+              "crps": 0.016799,
+              "covered": true,
+              "pit": 0.4216,
+              "observed": 0.230663,
+              "ens_lo": 0.145986,
+              "ens_median": 0.243526,
+              "ens_hi": 0.34756
+            },
+            "max_drawdown": {
+              "crps": 0.021128,
+              "covered": true,
+              "pit": 0.1863,
+              "observed": -0.089167,
+              "ens_lo": -0.123348,
+              "ens_median": -0.051372,
+              "ens_hi": -0.02054
+            },
+            "terminal_return": {
+              "crps": 0.03926,
+              "covered": true,
+              "pit": 0.2451,
+              "observed": -0.033338,
+              "ens_lo": -0.066194,
+              "ens_median": 0.037128,
+              "ens_hi": 0.099373
+            }
+          },
+          "gbm_trailing": {
+            "realized_vol": {
+              "crps": 0.025917,
+              "covered": true,
+              "pit": 0.1471,
+              "observed": 0.230663,
+              "ens_lo": 0.226528,
+              "ens_median": 0.272876,
+              "ens_hi": 0.32121
+            },
+            "max_drawdown": {
+              "crps": 0.011564,
+              "covered": true,
+              "pit": 0.3627,
+              "observed": -0.089167,
+              "ens_lo": -0.126606,
+              "ens_median": -0.071078,
+              "ens_hi": -0.032538
+            },
+            "terminal_return": {
+              "crps": 0.026038,
+              "covered": true,
+              "pit": 0.3431,
+              "observed": -0.033338,
+              "ens_lo": -0.106598,
+              "ens_median": 0.002719,
+              "ens_hi": 0.088746
+            }
+          },
+          "gbm_grounded": {
+            "realized_vol": {
+              "crps": 0.028856,
+              "covered": false,
+              "pit": 0.1078,
+              "observed": 0.230663,
+              "ens_lo": 0.234064,
+              "ens_median": 0.269003,
+              "ens_hi": 0.332219
+            },
+            "max_drawdown": {
+              "crps": 0.012826,
+              "covered": true,
+              "pit": 0.2647,
+              "observed": -0.089167,
+              "ens_lo": -0.123978,
+              "ens_median": -0.067994,
+              "ens_hi": -0.031257
+            },
+            "terminal_return": {
+              "crps": 0.029287,
+              "covered": true,
+              "pit": 0.3235,
+              "observed": -0.033338,
+              "ens_lo": -0.099761,
+              "ens_median": 0.014294,
+              "ens_hi": 0.12193
+            }
+          },
+          "sim_v2_grounded": {
+            "realized_vol": {
+              "crps": 0.036414,
+              "covered": true,
+              "pit": 0.5784,
+              "observed": 0.230663,
+              "ens_lo": 0.083199,
+              "ens_median": 0.211007,
+              "ens_hi": 0.50026
+            },
+            "max_drawdown": {
+              "crps": 0.018338,
+              "covered": true,
+              "pit": 0.2255,
+              "observed": -0.089167,
+              "ens_lo": -0.153368,
+              "ens_median": -0.061925,
+              "ens_hi": -0.017857
+            },
+            "terminal_return": {
+              "crps": 0.018218,
+              "covered": true,
+              "pit": 0.3235,
+              "observed": -0.033338,
+              "ens_lo": -0.079141,
+              "ens_median": -0.012408,
+              "ens_hi": 0.076376
+            }
+          }
+        }
+      },
+      "IWM": {
+        "origin": "2026-11-19",
+        "window_end": "2026-12-18",
+        "grounded_vol_daily": 0.01513,
+        "models": {
+          "climatology": {
+            "realized_vol": {
+              "crps": 0.046083,
+              "covered": false,
+              "pit": 0.9314,
+              "observed": 0.255239,
+              "ens_lo": 0.127786,
+              "ens_median": 0.190428,
+              "ens_hi": 0.238689
+            },
+            "max_drawdown": {
+              "crps": 0.026913,
+              "covered": false,
+              "pit": 0.1078,
+              "observed": -0.073654,
+              "ens_lo": -0.059199,
+              "ens_median": -0.035362,
+              "ens_hi": -0.022554
+            },
+            "terminal_return": {
+              "crps": 0.01325,
+              "covered": true,
+              "pit": 0.4216,
+              "observed": 0.009755,
+              "ens_lo": -0.050901,
+              "ens_median": 0.021973,
+              "ens_hi": 0.070881
+            }
+          },
+          "gbm_trailing": {
+            "realized_vol": {
+              "crps": 0.01258,
+              "covered": true,
+              "pit": 0.2843,
+              "observed": 0.255239,
+              "ens_lo": 0.213523,
+              "ens_median": 0.275057,
+              "ens_hi": 0.318741
+            },
+            "max_drawdown": {
+              "crps": 0.008196,
+              "covered": true,
+              "pit": 0.3431,
+              "observed": -0.073654,
+              "ens_lo": -0.114124,
+              "ens_median": -0.063072,
+              "ens_hi": -0.032716
+            },
+            "terminal_return": {
+              "crps": 0.016101,
+              "covered": true,
+              "pit": 0.5588,
+              "observed": 0.009755,
+              "ens_lo": -0.085137,
+              "ens_median": -2.7e-05,
+              "ens_hi": 0.104872
+            }
+          },
+          "gbm_grounded": {
+            "realized_vol": {
+              "crps": 0.013304,
+              "covered": true,
+              "pit": 0.7353,
+              "observed": 0.255239,
+              "ens_lo": 0.187533,
+              "ens_median": 0.232031,
+              "ens_hi": 0.274656
+            },
+            "max_drawdown": {
+              "crps": 0.008812,
+              "covered": true,
+              "pit": 0.4216,
+              "observed": -0.073654,
+              "ens_lo": -0.132127,
+              "ens_median": -0.069129,
+              "ens_hi": -0.030227
+            },
+            "terminal_return": {
+              "crps": 0.021587,
+              "covered": true,
+              "pit": 0.598,
+              "observed": 0.009755,
+              "ens_lo": -0.10849,
+              "ens_median": -0.009633,
+              "ens_hi": 0.088307
+            }
+          },
+          "sim_v2_grounded": {
+            "realized_vol": {
+              "crps": 0.048742,
+              "covered": true,
+              "pit": 0.7549,
+              "observed": 0.255239,
+              "ens_lo": 0.07012,
+              "ens_median": 0.16402,
+              "ens_hi": 0.382347
+            },
+            "max_drawdown": {
+              "crps": 0.017897,
+              "covered": true,
+              "pit": 0.2255,
+              "observed": -0.073654,
+              "ens_lo": -0.101776,
+              "ens_median": -0.042202,
+              "ens_hi": -0.019395
+            },
+            "terminal_return": {
+              "crps": 0.014077,
+              "covered": true,
+              "pit": 0.6176,
+              "observed": 0.009755,
+              "ens_lo": -0.054207,
+              "ens_median": -0.006499,
+              "ens_hi": 0.125599
+            }
+          }
+        }
+      },
+      "QQQ": {
+        "origin": "2026-11-19",
+        "window_end": "2026-12-18",
+        "grounded_vol_daily": 0.01884,
+        "models": {
+          "climatology": {
+            "realized_vol": {
+              "crps": 0.202221,
+              "covered": false,
+              "pit": 0.951,
+              "observed": 0.440895,
+              "ens_lo": 0.127718,
+              "ens_median": 0.174145,
+              "ens_hi": 0.349352
+            },
+            "max_drawdown": {
+              "crps": 0.01456,
+              "covered": true,
+              "pit": 0.2451,
+              "observed": -0.067886,
+              "ens_lo": -0.124005,
+              "ens_median": -0.045143,
+              "ens_hi": -0.013962
+            },
+            "terminal_return": {
+              "crps": 0.025087,
+              "covered": true,
+              "pit": 0.7941,
+              "observed": 0.049688,
+              "ens_lo": -0.079676,
+              "ens_median": 0.010187,
+              "ens_hi": 0.056417
+            }
+          },
+          "gbm_trailing": {
+            "realized_vol": {
+              "crps": 0.064699,
+              "covered": false,
+              "pit": 0.9118,
+              "observed": 0.440895,
+              "ens_lo": 0.281036,
+              "ens_median": 0.345387,
+              "ens_hi": 0.426491
+            },
+            "max_drawdown": {
+              "crps": 0.016707,
+              "covered": true,
+              "pit": 0.7745,
+              "observed": -0.067886,
+              "ens_lo": -0.169956,
+              "ens_median": -0.090842,
+              "ens_hi": -0.046142
+            },
+            "terminal_return": {
+              "crps": 0.034697,
+              "covered": true,
+              "pit": 0.6569,
+              "observed": 0.049688,
+              "ens_lo": -0.12914,
+              "ens_median": -0.009533,
+              "ens_hi": 0.106053
+            }
+          },
+          "gbm_grounded": {
+            "realized_vol": {
+              "crps": 0.115333,
+              "covered": false,
+              "pit": 0.9902,
+              "observed": 0.440895,
+              "ens_lo": 0.243918,
+              "ens_median": 0.295787,
+              "ens_hi": 0.358163
+            },
+            "max_drawdown": {
+              "crps": 0.008973,
+              "covered": true,
+              "pit": 0.5784,
+              "observed": -0.067886,
+              "ens_lo": -0.136029,
+              "ens_median": -0.074223,
+              "ens_hi": -0.030561
+            },
+            "terminal_return": {
+              "crps": 0.03433,
+              "covered": true,
+              "pit": 0.6961,
+              "observed": 0.049688,
+              "ens_lo": -0.108908,
+              "ens_median": -0.006423,
+              "ens_hi": 0.138022
+            }
+          },
+          "sim_v2_grounded": {
+            "realized_vol": {
+              "crps": 0.096515,
+              "covered": true,
+              "pit": 0.7549,
+              "observed": 0.440895,
+              "ens_lo": 0.121676,
+              "ens_median": 0.266085,
+              "ens_hi": 0.590533
+            },
+            "max_drawdown": {
+              "crps": 0.013347,
+              "covered": true,
+              "pit": 0.4608,
+              "observed": -0.067886,
+              "ens_lo": -0.151302,
+              "ens_median": -0.060836,
+              "ens_hi": -0.022027
+            },
+            "terminal_return": {
+              "crps": 0.029444,
+              "covered": true,
+              "pit": 0.7941,
+              "observed": 0.049688,
+              "ens_lo": -0.073992,
+              "ens_median": 0.002619,
+              "ens_hi": 0.078428
+            }
+          }
+        }
+      },
+      "SPY": {
+        "origin": "2026-11-19",
+        "window_end": "2026-12-18",
+        "grounded_vol_daily": 0.012947,
+        "models": {
+          "climatology": {
+            "realized_vol": {
+              "crps": 0.120392,
+              "covered": false,
+              "pit": 0.9314,
+              "observed": 0.298253,
+              "ens_lo": 0.089887,
+              "ens_median": 0.132005,
+              "ens_hi": 0.223746
+            },
+            "max_drawdown": {
+              "crps": 0.025604,
+              "covered": false,
+              "pit": 0.0686,
+              "observed": -0.068468,
+              "ens_lo": -0.056345,
+              "ens_median": -0.026123,
+              "ens_hi": -0.013315
+            },
+            "terminal_return": {
+              "crps": 0.008867,
+              "covered": true,
+              "pit": 0.5196,
+              "observed": 0.015964,
+              "ens_lo": -0.049041,
+              "ens_median": 0.013566,
+              "ens_hi": 0.064196
+            }
+          },
+          "gbm_trailing": {
+            "realized_vol": {
+              "crps": 0.043829,
+              "covered": false,
+              "pit": 0.9314,
+              "observed": 0.298253,
+              "ens_lo": 0.183968,
+              "ens_median": 0.238357,
+              "ens_hi": 0.287392
+            },
+            "max_drawdown": {
+              "crps": 0.007076,
+              "covered": true,
+              "pit": 0.4216,
+              "observed": -0.068468,
+              "ens_lo": -0.102692,
+              "ens_median": -0.062967,
+              "ens_hi": -0.027956
+            },
+            "terminal_return": {
+              "crps": 0.015079,
+              "covered": true,
+              "pit": 0.5392,
+              "observed": 0.015964,
+              "ens_lo": -0.068155,
+              "ens_median": 0.006665,
+              "ens_hi": 0.074478
+            }
+          },
+          "gbm_grounded": {
+            "realized_vol": {
+              "crps": 0.076567,
+              "covered": false,
+              "pit": 0.9902,
+              "observed": 0.298253,
+              "ens_lo": 0.14966,
+              "ens_median": 0.196429,
+              "ens_hi": 0.249742
+            },
+            "max_drawdown": {
+              "crps": 0.010038,
+              "covered": true,
+              "pit": 0.3039,
+              "observed": -0.068468,
+              "ens_lo": -0.088286,
+              "ens_median": -0.050826,
+              "ens_hi": -0.025648
+            },
+            "terminal_return": {
+              "crps": 0.017471,
+              "covered": true,
+              "pit": 0.598,
+              "observed": 0.015964,
+              "ens_lo": -0.069621,
+              "ens_median": -0.007386,
+              "ens_hi": 0.075652
+            }
+          },
+          "sim_v2_grounded": {
+            "realized_vol": {
+              "crps": 0.053735,
+              "covered": true,
+              "pit": 0.7549,
+              "observed": 0.298253,
+              "ens_lo": 0.091819,
+              "ens_median": 0.209095,
+              "ens_hi": 0.408625
+            },
+            "max_drawdown": {
+              "crps": 0.014083,
+              "covered": true,
+              "pit": 0.3431,
+              "observed": -0.068468,
+              "ens_lo": -0.152717,
+              "ens_median": -0.047143,
+              "ens_hi": -0.018052
+            },
+            "terminal_return": {
+              "crps": 0.01493,
+              "covered": true,
+              "pit": 0.5588,
+              "observed": 0.015964,
+              "ens_lo": -0.125315,
+              "ens_median": 0.002756,
+              "ens_hi": 0.089653
+            }
+          }
+        }
+      }
+    }
+  },
+  "accumulation_week": "2026-W52",
+  "jev_relevance": {}
 }

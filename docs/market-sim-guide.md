@@ -102,6 +102,14 @@ fabricated.
 
 ## Reading the trust output
 
+`market-sim` is the offline, fixture-based demonstration of one scenario
+run. Its per-run alignment score and the trust line it prints are the
+original version 1 diagnostic (one simulated path against one observed
+window, 2% drawdown tolerance) and are kept for continuity. They are not
+how trust is decided any more: see `docs/market-skill.md` for the
+walk-forward backtest, and `eve-miro simulate market --ticker SPY` for a
+live range with its label.
+
 Example (abridged):
 
 ```text

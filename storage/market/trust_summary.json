@@ -1,104 +1,199 @@
 {
-  "generated_at": "2026-12-21T00:58:12.280567+00:00",
+  "schema": 2,
+  "generated_at": "2026-12-21T03:08:42.841943+00:00",
   "week": "2026-W52",
-  "n_records": 77,
+  "n_records": 78,
+  "n_forecast_records": 1,
   "classes": {
+    "baseline": {
+      "scenario_class": "baseline",
+      "recommendation": "DO_NOT_USE",
+      "score": 0.007477068314501789,
+      "score_meaning": "CRPS skill on max drawdown vs the best naive reference (0 = tie)",
+      "n_alignments": 1,
+      "basis": "holdout_backtest",
+      "describe": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes. Basis: walk-forward backtest, holdout split 2024-01-01..2026-12-18. Live ledger: 1 of 20 origin dates needed to decide alone.",
+      "notes": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes"
+    },
     "sell_shock": {
       "scenario_class": "sell_shock",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.182381,
-      "mean_ks_statistic": 0.526316,
-      "score": 0.1895,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.1824",
-      "describe": "for scenario class sell_shock, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": -0.015693237520664205,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator -0.02). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "volatility_spike": {
       "scenario_class": "volatility_spike",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.447573,
-      "mean_ks_statistic": 0.478469,
-      "score": 0.2086,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4476",
-      "describe": "for scenario class volatility_spike, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": -0.03316478927448263,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator -0.03). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "rate_shock": {
       "scenario_class": "rate_shock",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.386344,
-      "mean_ks_statistic": 0.614833,
-      "score": 0.1541,
-      "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.3863",
-      "describe": "for scenario class rate_shock, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "recommendation": "CAUTION",
+      "score": 0.42398063330061386,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "DESCRIBES_EVENTS",
+      "describe": "stress template, verified only on windows where such an event happened: DESCRIBES_EVENTS over 40 events (drawdown skill vs no-shock simulator +0.42). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "earn_gap_down": {
       "scenario_class": "earn_gap_down",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.545605,
-      "mean_ks_statistic": 0.526316,
-      "score": 0.1895,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.5456",
-      "describe": "for scenario class earn_gap_down, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": 0.01444640600220004,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator +0.01). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "earn_gap_snapback": {
       "scenario_class": "earn_gap_snapback",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.420439,
-      "mean_ks_statistic": 0.473684,
-      "score": 0.2105,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4204",
-      "describe": "for scenario class earn_gap_snapback, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": 0.045382099770512,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 37,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 37 events (drawdown skill vs no-shock simulator +0.05). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "sector_flash": {
       "scenario_class": "sector_flash",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.431154,
-      "mean_ks_statistic": 0.473684,
-      "score": 0.2105,
       "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4312",
-      "describe": "for scenario class sector_flash, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
+      "score": 0.0474180751768325,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "NO_EVIDENCE",
+      "describe": "stress template, verified only on windows where such an event happened: NO_EVIDENCE over 40 events (drawdown skill vs no-shock simulator +0.05). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     },
     "macro_slide": {
       "scenario_class": "macro_slide",
-      "n_alignments": 11,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": 0.450206,
-      "mean_ks_statistic": 0.631579,
-      "score": 0.1474,
-      "recommendation": "DO_NOT_USE",
-      "notes": "n=11, drawdown within 2.00%: 0/11 (0%), mean_drawdown_error=0.4502",
-      "describe": "for scenario class macro_slide, over 11 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 11)."
-    },
-    "baseline": {
-      "scenario_class": "baseline",
-      "n_alignments": 0,
-      "drawdown_tolerance": 0.02,
-      "drawdown_within_tol_frac": 0.0,
-      "mean_drawdown_error": null,
-      "mean_ks_statistic": null,
-      "score": 0.0,
-      "recommendation": "DO_NOT_USE",
-      "notes": "no alignments recorded for this scenario class; do not trust it",
-      "describe": "for scenario class baseline, over 0 past alignments, the sim's drawdown predictions were within 2.00% of the observed drawdown 0% of the time (0 of 0)."
+      "recommendation": "CAUTION",
+      "score": 0.3176668966140259,
+      "score_meaning": "CRPS skill on max drawdown vs the no-shock simulator, event windows only",
+      "n_alignments": 40,
+      "basis": "conditional_event_backtest",
+      "verdict": "DESCRIBES_EVENTS",
+      "describe": "stress template, verified only on windows where such an event happened: DESCRIBES_EVENTS over 40 events (drawdown skill vs no-shock simulator +0.32). Says nothing about how likely the event is.",
+      "notes": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates"
     }
   },
-  "disclaimer": "Trust measures scenario-class calibration against observed market windows, not predictive power. Scores move only as the ledger accumulates independent weekly alignments."
+  "baseline": {
+    "decided_by": "holdout_backtest",
+    "live": {
+      "scenario_class": "baseline",
+      "model": "sim_v2_grounded",
+      "recommendation": "DO_NOT_USE",
+      "reason": "decided by realized_vol: insufficient evidence: 1 origin dates, need 20",
+      "targets": {
+        "realized_vol": {
+          "target": "realized_vol",
+          "recommendation": "DO_NOT_USE",
+          "reason": "insufficient evidence: 1 origin dates, need 20",
+          "n_dates": 1,
+          "mean_crps": 0.05885150000000001,
+          "coverage80": 1.0,
+          "best_reference": "gbm_trailing",
+          "skill_vs_best_reference": -0.6011290596837273,
+          "p_better": null,
+          "p_worse": null
+        },
+        "max_drawdown": {
+          "target": "max_drawdown",
+          "recommendation": "DO_NOT_USE",
+          "reason": "insufficient evidence: 1 origin dates, need 20",
+          "n_dates": 1,
+          "mean_crps": 0.01591625,
+          "coverage80": 1.0,
+          "best_reference": "gbm_trailing",
+          "skill_vs_best_reference": -0.4621179064373149,
+          "p_better": null,
+          "p_worse": null
+        },
+        "terminal_return": {
+          "target": "terminal_return",
+          "recommendation": "DO_NOT_USE",
+          "reason": "insufficient evidence: 1 origin dates, need 20",
+          "n_dates": 1,
+          "mean_crps": 0.01916725,
+          "coverage80": 1.0,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": 0.11328414137675791,
+          "p_better": null,
+          "p_worse": null
+        }
+      },
+      "evidence": "live weekly ledger (overlapping windows, Newey-West lag 3)"
+    },
+    "live_origin_dates": 1,
+    "holdout_backtest": {
+      "scenario_class": "baseline",
+      "model": "sim_v2_grounded",
+      "recommendation": "DO_NOT_USE",
+      "reason": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes",
+      "targets": {
+        "realized_vol": {
+          "target": "realized_vol",
+          "recommendation": "DO_NOT_USE",
+          "reason": "miscalibrated: 80% interval covered 96% of outcomes",
+          "n_dates": 37,
+          "mean_crps": 0.046740655041521056,
+          "coverage80": 0.9594594594594594,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": -0.04198034674739359,
+          "p_better": 0.7377421476689212,
+          "p_worse": 0.2622578523310788
+        },
+        "max_drawdown": {
+          "target": "max_drawdown",
+          "recommendation": "CAUTION",
+          "reason": "not distinguishable from climatology (skill +0.01)",
+          "n_dates": 37,
+          "mean_crps": 0.01718746174602972,
+          "coverage80": 0.8581081081081081,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": 0.007477068314501789,
+          "p_better": 0.4391738565932455,
+          "p_worse": 0.5608261434067545
+        },
+        "terminal_return": {
+          "target": "terminal_return",
+          "recommendation": "CAUTION",
+          "reason": "not distinguishable from climatology (skill -0.02)",
+          "n_dates": 37,
+          "mean_crps": 0.030099980972007914,
+          "coverage80": 0.8175675675675675,
+          "best_reference": "climatology",
+          "skill_vs_best_reference": -0.021294781080653635,
+          "p_better": 0.6821468986241541,
+          "p_worse": 0.3178531013758459
+        }
+      },
+      "evidence": "walk-forward backtest, holdout split 2024-01-01..2026-12-18"
+    },
+    "holdout_backtest_period": {
+      "start": "2024-01-01",
+      "end": "2026-12-18"
+    }
+  },
+  "legacy": {
+    "n_schema1_records": 77,
+    "note": "Schema 1 records are kept for the audit trail and excluded from trust. They came from the version 1 engine (mid-fallback bug, fixed seed, uncalibrated population) and compared shock scenarios with calm weeks."
+  },
+  "disclaimer": "Trust is skill against naive references on realized windows: whether the simulator's distributions of volatility and drawdown were better calibrated than a guess from history. It is not a price forecast."
 }

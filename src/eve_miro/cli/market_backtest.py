@@ -51,7 +51,7 @@ from eve_miro.paths import REPO_ROOT
 
 MARKET_DIR = REPO_ROOT / "storage" / "market"
 CACHE_DIR = REPO_ROOT / "data" / "market_cache"
-GROUNDING_PREREG = REPO_ROOT / "experiments" / "market" / "grounding_prereg.json"
+GROUNDING_PREREG = REPO_ROOT / "experiments" / "market" / "grounding_prereg_v2.json"
 GROUNDING_RESULT = MARKET_DIR / "grounding_result.json"
 CALIBRATION_V1 = MARKET_DIR / "calibration_result.json"
 CALIBRATION_V2 = MARKET_DIR / "calibration_result_v2.json"
@@ -147,7 +147,7 @@ def load_grounding(path: Path = GROUNDING_RESULT) -> GroundingRule:
         )
     doc = json.loads(path.read_text(encoding="utf-8"))
     sel = doc["selected"]
-    return GroundingRule(weight=float(sel["weight"]), trail=int(sel["trail"]), long=int(sel["long"]))
+    return GroundingRule.from_dict(sel)
 
 
 def build_forecasters(grounding: GroundingRule, *, include_v1: bool = True) -> list[Any]:
@@ -201,9 +201,10 @@ def cmd_vol_response(args: argparse.Namespace) -> int:
 
 
 def cmd_select_grounding(args: argparse.Namespace) -> int:
-    if not GROUNDING_PREREG.is_file():
-        return fail(f"grounding prereg missing: {GROUNDING_PREREG}")
-    prereg = json.loads(GROUNDING_PREREG.read_text(encoding="utf-8"))
+    prereg_path = Path(args.prereg) if args.prereg else GROUNDING_PREREG
+    if not prereg_path.is_file():
+        return fail(f"grounding prereg missing: {prereg_path}")
+    prereg = json.loads(prereg_path.read_text(encoding="utf-8"))
     if not prereg.get("frozen"):
         return fail("grounding prereg is not marked frozen; refusing to select")
     try:
@@ -212,9 +213,18 @@ def cmd_select_grounding(args: argparse.Namespace) -> int:
     except (FileNotFoundError, RuntimeError) as exc:
         return fail(str(exc))
     target = prereg["selection_target"]
+    # The grid is the cross product of the two lists; a fixed value is a
+    # one-element list.
+    grid = [
+        (float(w), float(v))
+        for w in prereg["weight_grid"]
+        for v in prereg.get("volvol_scale_grid", [1.0])
+    ]
     results: list[dict[str, Any]] = []
-    for w in prereg["weight_grid"]:
-        rule = GroundingRule(weight=float(w), trail=int(prereg["trail"]), long=int(prereg["long"]))
+    for w, v in grid:
+        rule = GroundingRule(
+            weight=w, trail=int(prereg["trail"]), long=int(prereg["long"]), volvol_scale=v
+        )
         fc = SimForecaster(name=PRODUCT_MODEL, params=p2, grounding=rule, vol_response=resp2)
         rows = run_backtest(
             closes,
@@ -232,18 +242,22 @@ def cmd_select_grounding(args: argparse.Namespace) -> int:
             by_target.setdefault(r["target"], []).append(r["crps"])
             cover.setdefault(r["target"], []).append(r["covered"])
         entry = {
-            "weight": float(w),
+            "weight": w,
+            "volvol_scale": v,
             "n_windows": len(by_target[target]),
-            "mean_crps": {k: float(np.mean(v)) for k, v in by_target.items()},
-            "coverage80": {k: float(np.mean(v)) for k, v in cover.items()},
+            "mean_crps": {k: float(np.mean(x)) for k, x in by_target.items()},
+            "coverage80": {k: float(np.mean(x)) for k, x in cover.items()},
         }
         results.append(entry)
-        print(f"weight={w:.2f}  {target} mean CRPS={entry['mean_crps'][target]:.5f}  "
-              f"coverage80={entry['coverage80'][target]:.2f}  n={entry['n_windows']}")
+        print(f"weight={w:.2f} volvol_scale={v:.2f}  {target} mean CRPS={entry['mean_crps'][target]:.5f}  "
+              f"coverage80={entry['coverage80'][target]:.2f}  n={entry['n_windows']}", flush=True)
     best = min(results, key=lambda e: e["mean_crps"][target])
     out = {
-        "prereg": str(GROUNDING_PREREG.relative_to(REPO_ROOT)),
-        "selected": {"weight": best["weight"], "trail": int(prereg["trail"]), "long": int(prereg["long"])},
+        "prereg": str(prereg_path.relative_to(REPO_ROOT)) if prereg_path.is_relative_to(REPO_ROOT) else str(prereg_path),
+        "selected": {
+            "weight": best["weight"], "trail": int(prereg["trail"]), "long": int(prereg["long"]),
+            "volvol_scale": best["volvol_scale"],
+        },
         "selection_target": target,
         "period": prereg["period"],
         "grid": results,
@@ -251,7 +265,8 @@ def cmd_select_grounding(args: argparse.Namespace) -> int:
         "note": "Selected on pre-holdout windows only. Frozen: the holdout backtest reads this file.",
     }
     GROUNDING_RESULT.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(f"selected grounding weight {best['weight']:.2f}; written to {GROUNDING_RESULT}")
+    print(f"selected weight {best['weight']:.2f}, volvol_scale {best['volvol_scale']:.2f}; "
+          f"written to {GROUNDING_RESULT}")
     return 0
 
 
@@ -415,6 +430,7 @@ def cmd_market_backtest(argv: list[str] | None = None) -> int:
 
     p_sel = sub.add_parser("select-grounding", help="pick the grounding weight on pre-holdout windows")
     p_sel.add_argument("--workers", type=int, default=1)
+    p_sel.add_argument("--prereg", default=None, help="grounding prereg file (default: the current one)")
 
     p_run = sub.add_parser("run", help="walk-forward backtest against references")
     p_run.add_argument("--split", choices=("dev", "holdout"), default="holdout")

@@ -137,3 +137,33 @@ Final validation reruns use fresh seeds.
 - **What this is not.** Calibrated parameters do not predict returns,
   volatility, or prices. They make the simulator's *distributions*
   resemble history's, which is what scenario stress-testing needs.
+
+## Version 2 (2026-12-21)
+
+The walk-forward backtest (`docs/market-skill.md`) showed that the
+version 1 calibration matched daily moments while its 20-day forecasts
+lost to a naive reference: the fair value was fixed, so the price
+bounced inside a band. Version 2 changes the model, not the method.
+
+- Prereg: `experiments/market/calibration_prereg_v2.json`, frozen
+  before any fit. Same 16 moments, scales, weights and fit period.
+- Parameters: 13. The nine above plus `fund_vol_daily`,
+  `fund_vol_persist`, `fund_volvol` (the stochastic fundamental,
+  `marketsim/fundamental.py`) and `mm_info_weight` (how far the market
+  maker re-centers on fair value). A version 1 result loads with these
+  at zero and reproduces version 1 exactly.
+- Targets are built in the repository, fit period only:
+  `eve-miro market-calibrate targets` writes
+  `storage/market/targets_fit.json`.
+- Result: `storage/market/calibration_result_v2.json`. Objective 1.80
+  (version 1: 3.71), 600 Nelder-Mead evaluations plus threshold
+  accepting from three starts, no degeneracy at the 10% threshold.
+  Volatility clustering improved most (lag-10 autocorrelation error
+  -0.22, was -0.67); excess kurtosis is still under-produced (-0.55).
+- The fitted model still does not produce enough fat tails, and its
+  daily volatility is about 30% below the fit-period target. Grounding
+  sets the volatility level at forecast time, so the second matters
+  less than it looks; the first is a real limit.
+
+Moment fit is necessary, not sufficient. The test that decides trust is
+the holdout backtest.

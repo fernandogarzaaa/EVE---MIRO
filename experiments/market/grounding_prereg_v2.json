@@ -1,0 +1,41 @@
+{
+  "created": "2026-12-21",
+  "frozen": true,
+  "frozen_note": "Written after the first holdout look and before the second. Changing the grid, the selection target or the period after seeing results invalidates the selection.",
+  "what": "The grounding rule turns OBSERVED returns up to the information cutoff into the daily volatility the simulator's fundamental is scaled to: sigma^2 = weight * var(trailing `trail` days) + (1 - weight) * var(trailing `long` days). volvol_scale multiplies the calibrated volatility-of-volatility of the fundamental at forecast time.",
+  "weight_grid": [
+    0.5
+  ],
+  "trail": 20,
+  "long": 504,
+  "selection_target": "realized_vol",
+  "selection_rule": "Lowest pooled mean CRPS of the sim_v2_grounded ensemble on the selection target over all (ticker, origin) windows in the period. Ties go to the first grid value.",
+  "period": {
+    "start": "2019-01-01",
+    "end": "2023-12-31"
+  },
+  "period_note": "Same span as the MSM fit period. Windows ending after 2023-12-31 are never used for selection.",
+  "tickers": [
+    "SPY",
+    "AAPL",
+    "QQQ",
+    "IWM"
+  ],
+  "horizon": 20,
+  "stride": 20,
+  "members": 30,
+  "holdout_rule": "The holdout (origins from 2024-01-01) is scored by `eve-miro market-backtest run --split holdout` only after storage/market/grounding_result.json exists. The trust thresholds in src/eve_miro/core/reality/skill_trust.py were fixed the same day, before that run.",
+  "supersedes": "experiments/market/grounding_prereg.json",
+  "why_v2": "The first grounding selection (weight only) chose 0.5 on pre-2024 windows, where the simulator's 80% interval for realized volatility covered 94% of outcomes: too wide. That over-dispersion was visible before the holdout was touched and was left in because the prereg did not cover it. The first holdout look then confirmed it (coverage 95%, DO_NOT_USE on realized_vol by the calibration rule; max drawdown tied climatology). This file adds one forecast-time parameter, volvol_scale, selected on the same pre-2024 windows with the same rule. The weight stays at the value already selected. The holdout result that follows is a SECOND look and is reported as such; the first-look files are kept as storage/market/backtest_holdout_look1.json and grounding_result_look1.json.",
+  "volvol_scale_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "first_look": {
+    "realized_vol_coverage80": 0.9527027027027027,
+    "decision": "DO_NOT_USE",
+    "reason": "decided by realized_vol: miscalibrated: 80% interval covered 95% of outcomes"
+  }
+}

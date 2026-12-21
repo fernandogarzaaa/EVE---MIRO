@@ -337,7 +337,7 @@ def load_grounding(path: Path | None = None) -> GroundingRule:
             "`eve-miro market-backtest select-grounding` first"
         )
     sel = json.loads(path.read_text(encoding="utf-8"))["selected"]
-    return GroundingRule(weight=float(sel["weight"]), trail=int(sel["trail"]), long=int(sel["long"]))
+    return GroundingRule.from_dict(sel)
 
 
 # -- ledger ----------------------------------------------------------------

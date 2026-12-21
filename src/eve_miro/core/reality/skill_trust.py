@@ -144,8 +144,13 @@ def skill_trust_from_summary(
     scenario_class: str,
     model: str,
     evidence: str = "",
+    deciding_targets: tuple[str, ...] | None = None,
 ) -> SkillTrust:
-    """Build a SkillTrust from ``market_backtest.summarize`` output."""
+    """Build a SkillTrust from ``market_backtest.summarize`` output.
+
+    ``deciding_targets`` names the targets whose worst label becomes the
+    class label; it defaults to the market pair.
+    """
     targets: dict[str, TargetTrust] = {}
     for target, block in summary.items():
         entry = (block.get("models") or {}).get(model)
@@ -162,7 +167,7 @@ def skill_trust_from_summary(
             skill=(vs or {}).get("skill"),
             p_better=(vs or {}).get("p_better"),
         )
-    deciding = [targets[t] for t in DECIDING_TARGETS if t in targets]
+    deciding = [targets[t] for t in (deciding_targets or DECIDING_TARGETS) if t in targets]
     if not deciding:
         return SkillTrust(
             scenario_class=scenario_class,

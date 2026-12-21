@@ -64,17 +64,26 @@ class GroundingRule:
 
     weight=1 is pure persistence, weight=0 is the two-year level. The
     weight is selected on pre-holdout windows and then frozen.
+
+    ``volvol_scale`` multiplies the simulator's volatility-of-volatility
+    at forecast time. The calibration fits it to five years of daily
+    returns that include March 2020; over a 20-day window that made the
+    realized-volatility ranges too wide. It is selected on pre-holdout
+    windows like the weight. Reference forecasters ignore it.
     """
 
     weight: float = 0.5
     trail: int = 20
     long: int = 504
+    volvol_scale: float = 1.0
 
     def __post_init__(self) -> None:
         if not (0.0 <= self.weight <= 1.0):
             raise ValueError(f"grounding weight must be in [0, 1], got {self.weight}")
         if self.trail < 2 or self.long < self.trail:
             raise ValueError("need 2 <= trail <= long")
+        if not (0.0 <= self.volvol_scale <= 4.0):
+            raise ValueError(f"volvol_scale must be in [0, 4], got {self.volvol_scale}")
 
     def sigma_daily(self, hist: np.ndarray) -> float:
         h = np.asarray(hist, dtype=float)
@@ -88,7 +97,17 @@ class GroundingRule:
         return sigma
 
     def to_dict(self) -> dict[str, Any]:
-        return {"weight": self.weight, "trail": self.trail, "long": self.long}
+        return {
+            "weight": self.weight, "trail": self.trail, "long": self.long,
+            "volvol_scale": self.volvol_scale,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "GroundingRule":
+        return cls(
+            weight=float(d["weight"]), trail=int(d.get("trail", 20)), long=int(d.get("long", 504)),
+            volvol_scale=float(d.get("volvol_scale", 1.0)),
+        )
 
 
 # -- volatility response -------------------------------------------------------
@@ -208,7 +227,10 @@ class SimForecaster:
         return self.grounding.sigma_daily(hist) / self.sim_unconditional_std
 
     def sample(self, hist: np.ndarray, horizon: int, members: int, seed: int) -> np.ndarray:
-        params = CalibrationParams.from_dict(self.params)
+        raw = dict(self.params)
+        if self.grounding is not None and self.grounding.volvol_scale != 1.0:
+            raw["fund_volvol"] = float(raw.get("fund_volvol", 0.0)) * self.grounding.volvol_scale
+        params = CalibrationParams.from_dict(raw)
         scale = self.vol_scale(hist)
         # Shocks are timed from the cutoff; the warmup precedes it.
         offset = self.warmup_days * self.steps_per_day
@@ -396,8 +418,12 @@ def summarize(
     references: Sequence[str] = REFERENCES,
     horizon: int = 20,
     stride: int = 20,
+    targets: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Per (model, target): mean CRPS, coverage, skill and DM test vs references.
+
+    Domain-agnostic: rows only need model, target, origin, crps, covered
+    and pit. ``targets`` defaults to the market window statistics.
 
     Significance clusters by origin date: tickers in the same window are
     strongly correlated, so the test runs on the per-date mean score and
@@ -406,7 +432,7 @@ def summarize(
     models = sorted({r["model"] for r in rows})
     dm_lag = max(math.ceil(horizon / stride) - 1, 0)
     out: dict[str, Any] = {}
-    for target in TARGETS:
+    for target in (targets or TARGETS):
         ref_means = {ref: _date_means(rows, ref, target) for ref in references if ref in models}
         ref_overall = {ref: float(np.mean(list(m.values()))) for ref, m in ref_means.items() if m}
         best_ref = min(ref_overall, key=ref_overall.get) if ref_overall else None

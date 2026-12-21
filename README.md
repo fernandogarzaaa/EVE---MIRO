@@ -14,28 +14,57 @@ MiroFish and EVE ship **in this repository** as first-party engine trees.
 
 ## Status
 
-**v1.1.1** on `main`. Fail-closed in-tree engines, live public-data adapters,
-OASIS action harvest, weather/mobility mapping, CLI, and CI/CD.
+**v1.2.0.** The project's claim is that a simulation should come with a
+measured answer to "can I trust this?". As of this version that answer
+exists for four domains, and it is not flattering everywhere:
 
-Shipped:
+| Domain | Question | Simulator | Verdict (holdout) |
+|---|---|---|---|
+| Earthquakes | How many next week in a region? | ETAS | **USE**: beats climatology by 6% (p = 0.013) |
+| Epidemics | Flu visits in 1 to 4 weeks? | seasonal SIR | **CAUTION**: tied with persistence |
+| Markets | Volatility and drawdown over 20 days? | marketsim v2 | **DO_NOT_USE**: ties climatology, volatility range too wide |
+| Weather | Peak wind and rain in 1 to 3 days? | forecast dressing | not verified yet |
+
+Simulated but **not verified**: the LLM agent swarm (MiroFish/OASIS),
+politics, and EVE's experience selection. They run and are labelled
+SIMULATED; nothing scores them against outcomes.
+
+Full results and method: `docs/domains.md`, `docs/market-skill.md`,
+`storage/verification/board.md`. Related work: `docs/research.md`.
+
+```bash
+eve-miro simulate seismic --region philippines   # a range, the naive ranges, the label
+eve-miro simulate market --ticker SPY
+eve-miro verify all                              # re-score every domain, rebuild the board
+```
+
+Nothing here predicts a specific event. An answer is a range of
+outcomes with a track record attached. When the label is not USE, the
+answer says to prefer the naive reference.
+
+Also shipped:
 
 - WorldState(t0) from Open-Meteo (fixture in CI, live via `OPENMETEO_LIVE=1` / `LIVE=1`)
 - MiroFish Flask: ontology generate, on-disk local graph (`MIROFISH_MEMORY=local`), OASIS twitter/reddit
 - OASIS writes `twitter/actions.jsonl` / `reddit/actions.jsonl`; truncated runs start in a peak posting hour
-- `map_mirofish_result` keeps `CREATE_POST` and copies `wind_speed_10m` into `predicted_series` (congestion from posts)
+- `map_mirofish_result` keeps `CREATE_POST` and copies `wind_speed_10m` into `predicted_series` (congestion from posts). The weather series in that loop are the observed input carried forward, not a simulated forecast
 - EVE CLI `node eve/bin/eve.js trajectory --stdin` (no `POST /validate`). `observe`/`select`/`transfer` are local-heuristic
 - Reality ledger + trust profile
 - Providers hit real public HTTP APIs when live is requested and **fail closed** on HTTP/parse/missing-key errors
 
-Live OASIS still needs Python **3.11** (`mirofish/.venv`) plus an OpenAI-compatible LLM. `camel-oasis` will not install on 3.12+. Pytest stays offline (`FIXTURES=1`); it does not need GPU, Ollama, or network.
+Live OASIS still needs Python **3.11** (`mirofish/.venv`) plus an OpenAI-compatible LLM. `camel-oasis` will not install on 3.12+. Pytest stays offline (`FIXTURES=1`); it does not need GPU, Ollama, or network. A full live swarm loop has not been recorded.
 
 ## Layout
 
 ```
 eve-miro/          data fabric, world state, API, dashboard (MIT)
+  src/eve_miro/domains/         verified domains: seismic, epidemic, weather
+  src/eve_miro/core/evaluation/ scoring, backtest, verification harness
 mirofish/          swarm simulation engine (AGPL-3.0, first-party)
 eve/               experience validation engine (MIT, first-party)
 marketsim/         market simulation engine (MIT, first-party)
+storage/market/        calibration, backtests, trust ledger
+storage/verification/  per-domain results and the trust board
 ```
 
 Market data fabric (Phase 1, in `eve-miro/`): yfinance OHLCV bars, options
@@ -101,6 +130,48 @@ Earth + mobility + weather + events, **Philippines** bbox roughly
 **Finance**: CoinGecko public market ticks. Same provenance
 rules — public data only, no person tracking. Not the default Load demo.
 
+## Verification (how trust is earned)
+
+Every verified domain goes through the same harness:
+
+1. At a forecast origin, the simulator and two naive references each
+   issue an ensemble from data up to that origin and nothing later.
+2. When the outcome is observed, every ensemble is scored with the
+   CRPS, a proper scoring rule.
+3. Skill is the simulator's score against the better reference. A
+   Diebold-Mariano test, clustered by date, says whether a difference
+   is real. The 80% interval's coverage checks calibration.
+4. `USE` needs significant skill and calibrated intervals. A tie is
+   `CAUTION`. Worse, miscalibrated or too little evidence is
+   `DO_NOT_USE`.
+
+Thresholds are fixed before a holdout is scored, and where a simulator
+was changed after a first look, the document that reports the result
+says so.
+
+`.github/workflows/weekly-verify.yml` reruns this every Monday and opens
+a data-only pull request.
+
+## Use it from Claude Code (plugin)
+
+The repository is a Claude Code plugin. After `make install`:
+
+```bash
+.venv/bin/pip install -e ".[plugin]"     # adds the MCP SDK to the fabric venv
+```
+
+then, inside Claude Code (the same two commands the `eve/` plugin uses):
+
+```text
+/plugin marketplace add fernandogarzaaa/EVE---MIRO
+/plugin install eve-miro
+```
+
+It adds three tools: `simulate` (a range for a question, with the trust
+label and the naive ranges), `trust_board`, and `list_domains`. The
+server is `eve-miro-mcp` (stdio). `eve/` remains a separate plugin for
+EVE's own job, validating software the way a person experiences it.
+
 ## Provenance (mandatory, never mixed)
 
 | Kind | Use |
@@ -147,6 +218,8 @@ eve-miro doctor    # 3.11 OASIS import, node, eve.js (flask/ollama optional)
 eve-miro serve     # MiroFish Flask :5001
 eve-miro run       # tiny live loop, fail closed
 eve-miro api       # uvicorn eve_miro.api.main:app :8000
+eve-miro simulate  # a range for a question, with its trust label
+eve-miro verify    # score a domain against reality; rebuild the trust board
 ```
 
 Python versions are split on purpose — this is not a single venv:
@@ -298,10 +371,13 @@ CI and default local runs use `FIXTURES=1` (no network). Live HTTP fail-closes (
 `POST/GET /simulations` · run · pause · resume · actions · outcomes ·
 `GET/POST /experiences` · validate · `POST /scenarios` ·
 `POST /scenarios/{id}/simulate` · `GET /evaluations/{id}` ·
-`GET /provenance/{id}` (event→source walk when a graph exists).
+`GET /provenance/{id}` (event→source walk when a graph exists) ·
+`GET /verification/board` · `POST /simulate` (needs network: pulls live
+public observations).
 
-The dashboard has five tabs that hit these routes: **World**, **Simulation**,
-**Experience**, **Reality Check**, **Reliability**. Every record is labeled
+The dashboard tabs hit these routes: **World**, **Simulation**,
+**Experience**, **Reality Check**, **Market**, **Reliability** (which
+carries the trust board). Every record is labeled
 **OBSERVED** or **SIMULATED** (and forecast/derived when applicable).
 
 ## Tests

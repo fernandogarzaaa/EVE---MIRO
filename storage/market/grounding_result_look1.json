@@ -1,0 +1,87 @@
+{
+  "prereg": "experiments/market/grounding_prereg.json",
+  "selected": {
+    "weight": 0.5,
+    "trail": 20,
+    "long": 504
+  },
+  "selection_target": "realized_vol",
+  "period": {
+    "start": "2019-01-01",
+    "end": "2023-12-31"
+  },
+  "grid": [
+    {
+      "weight": 0.0,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.07058573080503353,
+        "max_drawdown": 0.0237555827296218,
+        "terminal_return": 0.043348261959694795
+      },
+      "coverage80": {
+        "realized_vol": 0.9354838709677419,
+        "max_drawdown": 0.8346774193548387,
+        "terminal_return": 0.6491935483870968
+      }
+    },
+    {
+      "weight": 0.25,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.06620869194192283,
+        "max_drawdown": 0.023083010224527117,
+        "terminal_return": 0.04308648530370136
+      },
+      "coverage80": {
+        "realized_vol": 0.9395161290322581,
+        "max_drawdown": 0.8548387096774194,
+        "terminal_return": 0.6491935483870968
+      }
+    },
+    {
+      "weight": 0.5,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.06517451542409468,
+        "max_drawdown": 0.02293384599932546,
+        "terminal_return": 0.04306041664930282
+      },
+      "coverage80": {
+        "realized_vol": 0.9354838709677419,
+        "max_drawdown": 0.8508064516129032,
+        "terminal_return": 0.6411290322580645
+      }
+    },
+    {
+      "weight": 0.75,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.06622625920322414,
+        "max_drawdown": 0.023122363128705664,
+        "terminal_return": 0.04319702654359493
+      },
+      "coverage80": {
+        "realized_vol": 0.9354838709677419,
+        "max_drawdown": 0.8346774193548387,
+        "terminal_return": 0.6048387096774194
+      }
+    },
+    {
+      "weight": 1.0,
+      "n_windows": 248,
+      "mean_crps": {
+        "realized_vol": 0.07043755043313424,
+        "max_drawdown": 0.02383908315978779,
+        "terminal_return": 0.04358479201172002
+      },
+      "coverage80": {
+        "realized_vol": 0.8790322580645161,
+        "max_drawdown": 0.8064516129032258,
+        "terminal_return": 0.5725806451612904
+      }
+    }
+  ],
+  "generated_at": "2026-12-21T02:33:11.592933+00:00",
+  "note": "Selected on pre-holdout windows only. Frozen: the holdout backtest reads this file."
+}

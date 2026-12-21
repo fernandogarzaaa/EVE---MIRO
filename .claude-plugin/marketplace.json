@@ -1,0 +1,20 @@
+{
+  "name": "eve-miro",
+  "owner": {
+    "name": "fernandogarzaaa",
+    "url": "https://github.com/fernandogarzaaa"
+  },
+  "metadata": {
+    "description": "EVE-MIRO: reality-grounded simulations with a measured track record.",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "eve-miro",
+      "source": "./",
+      "description": "Ask for a simulated range in a verified domain (earthquakes, weather, epidemics, markets) and get it with the simulator's trust label and the naive reference ranges. Adds the tools simulate, trust_board and list_domains.",
+      "category": "data",
+      "keywords": ["simulation", "forecast-verification", "mcp"]
+    }
+  ]
+}

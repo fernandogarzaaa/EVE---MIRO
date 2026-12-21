@@ -1,0 +1,562 @@
+{
+  "domain": "epidemic",
+  "question": "What share of outpatient visits will be for influenza-like illness 1, 2 and 4 weeks from now?",
+  "model": "sir",
+  "references": [
+    "persistence",
+    "climatology"
+  ],
+  "targets": [
+    "wili_1wk",
+    "wili_2wk",
+    "wili_4wk"
+  ],
+  "deciding_targets": [
+    "wili_1wk",
+    "wili_4wk"
+  ],
+  "period": {
+    "start": "201040",
+    "end": "202649"
+  },
+  "n_cases": 4631,
+  "n_dates": 421,
+  "series": [
+    "hhs1",
+    "hhs10",
+    "hhs2",
+    "hhs3",
+    "hhs4",
+    "hhs5",
+    "hhs6",
+    "hhs7",
+    "hhs8",
+    "hhs9",
+    "nat"
+  ],
+  "summary": {
+    "wili_1wk": {
+      "best_reference": "persistence",
+      "models": {
+        "climatology": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.5843167308971906,
+          "coverage80": 0.7441157417404448,
+          "mean_pit": 0.6488884663273999,
+          "vs": {
+            "persistence": {
+              "skill": -2.1571864012035817,
+              "dm_statistic": 11.453372335332737,
+              "p_better": 1.0,
+              "p_two_sided": 1.2861892566039324e-26,
+              "n_dates": 421
+            }
+          }
+        },
+        "persistence": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.1850751449690894,
+          "coverage80": 0.8959188080328223,
+          "mean_pit": 0.5055455823882101,
+          "vs": {
+            "climatology": {
+              "skill": 0.6832622870734588,
+              "dm_statistic": -11.453372335332737,
+              "p_better": 6.430946283019662e-27,
+              "p_two_sided": 1.2861892566039324e-26,
+              "n_dates": 421
+            }
+          }
+        },
+        "sir": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.1804616142221493,
+          "coverage80": 0.8250917728352408,
+          "mean_pit": 0.5389372506931978,
+          "vs": {
+            "persistence": {
+              "skill": 0.024927878606879728,
+              "dm_statistic": -0.8928627086124641,
+              "p_better": 0.1862209929959111,
+              "p_two_sided": 0.3724419859918222,
+              "n_dates": 421
+            },
+            "climatology": {
+              "skill": 0.6911578863315122,
+              "dm_statistic": -11.698574413606366,
+              "p_better": 7.360349262925657e-28,
+              "p_two_sided": 1.4720698525851314e-27,
+              "n_dates": 421
+            }
+          }
+        }
+      }
+    },
+    "wili_2wk": {
+      "best_reference": "persistence",
+      "models": {
+        "climatology": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.5898004983534918,
+          "coverage80": 0.7350464262578277,
+          "mean_pit": 0.6507239230322153,
+          "vs": {
+            "persistence": {
+              "skill": -0.8909330093912404,
+              "dm_statistic": 9.252628555706952,
+              "p_better": 1.0,
+              "p_two_sided": 1.1262847339354005e-18,
+              "n_dates": 421
+            }
+          }
+        },
+        "persistence": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.3119097796824488,
+          "coverage80": 0.8760526884042323,
+          "mean_pit": 0.5067950036043062,
+          "vs": {
+            "climatology": {
+              "skill": 0.47116053554856707,
+              "dm_statistic": -9.252628555706952,
+              "p_better": 5.631423669677002e-19,
+              "p_two_sided": 1.1262847339354005e-18,
+              "n_dates": 421
+            }
+          }
+        },
+        "sir": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.30896949436698723,
+          "coverage80": 0.7417404448283308,
+          "mean_pit": 0.564367215960792,
+          "vs": {
+            "persistence": {
+              "skill": 0.009426717297723264,
+              "dm_statistic": -0.23888202732079702,
+              "p_better": 0.40565678962203255,
+              "p_two_sided": 0.8113135792440651,
+              "n_dates": 421
+            },
+            "climatology": {
+              "skill": 0.47614575567583006,
+              "dm_statistic": -9.472368510375398,
+              "p_better": 1.0074262997467289e-19,
+              "p_two_sided": 2.0148525994934579e-19,
+              "n_dates": 421
+            }
+          }
+        }
+      }
+    },
+    "wili_4wk": {
+      "best_reference": "persistence",
+      "models": {
+        "climatology": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.5976407117047606,
+          "coverage80": 0.7251133664435327,
+          "mean_pit": 0.6528580376029591,
+          "vs": {
+            "persistence": {
+              "skill": -0.18071313701259717,
+              "dm_statistic": 2.878593519974466,
+              "p_better": 0.9979007093549407,
+              "p_two_sided": 0.0041985812901187336,
+              "n_dates": 421
+            }
+          }
+        },
+        "persistence": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.5061692742886662,
+          "coverage80": 0.853595335780609,
+          "mean_pit": 0.5066467489802123,
+          "vs": {
+            "climatology": {
+              "skill": 0.1530542274390475,
+              "dm_statistic": -2.878593519974466,
+              "p_better": 0.0020992906450593668,
+              "p_two_sided": 0.0041985812901187336,
+              "n_dates": 421
+            }
+          }
+        },
+        "sir": {
+          "n_windows": 4631,
+          "n_dates": 421,
+          "mean_crps": 0.5249139196715008,
+          "coverage80": 0.6506154178363205,
+          "mean_pit": 0.6031250570726587,
+          "vs": {
+            "persistence": {
+              "skill": -0.03703236512958474,
+              "dm_statistic": 0.706347907997001,
+              "p_better": 0.759818274251779,
+              "p_two_sided": 0.48036345149644205,
+              "n_dates": 421
+            },
+            "climatology": {
+              "skill": 0.12168982234461201,
+              "dm_statistic": -2.5333559998122235,
+              "p_better": 0.0058302151804139335,
+              "p_two_sided": 0.011660430360827867,
+              "n_dates": 421
+            }
+          }
+        }
+      }
+    }
+  },
+  "trust": {
+    "scenario_class": "epidemic",
+    "model": "sir",
+    "recommendation": "CAUTION",
+    "reason": "decided by wili_1wk: not distinguishable from persistence (skill +0.02)",
+    "targets": {
+      "wili_1wk": {
+        "target": "wili_1wk",
+        "recommendation": "CAUTION",
+        "reason": "not distinguishable from persistence (skill +0.02)",
+        "n_dates": 421,
+        "mean_crps": 0.1804616142221493,
+        "coverage80": 0.8250917728352408,
+        "best_reference": "persistence",
+        "skill_vs_best_reference": 0.024927878606879728,
+        "p_better": 0.1862209929959111,
+        "p_worse": 0.8137790070040889
+      },
+      "wili_2wk": {
+        "target": "wili_2wk",
+        "recommendation": "CAUTION",
+        "reason": "not distinguishable from persistence (skill +0.01)",
+        "n_dates": 421,
+        "mean_crps": 0.30896949436698723,
+        "coverage80": 0.7417404448283308,
+        "best_reference": "persistence",
+        "skill_vs_best_reference": 0.009426717297723264,
+        "p_better": 0.40565678962203255,
+        "p_worse": 0.5943432103779674
+      },
+      "wili_4wk": {
+        "target": "wili_4wk",
+        "recommendation": "CAUTION",
+        "reason": "not distinguishable from persistence (skill -0.04)",
+        "n_dates": 421,
+        "mean_crps": 0.5249139196715008,
+        "coverage80": 0.6506154178363205,
+        "best_reference": "persistence",
+        "skill_vs_best_reference": -0.03703236512958474,
+        "p_better": 0.759818274251779,
+        "p_worse": 0.24018172574822105
+      }
+    },
+    "evidence": "holdout verification 201040..202649"
+  },
+  "per_series": {
+    "hhs1": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.13442640803326802,
+        "coverage80": 0.8266033254156769,
+        "best_reference": "persistence",
+        "skill": 0.07982229534655938,
+        "p_better": 0.04931587467515586
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.23371347532491207,
+        "coverage80": 0.7434679334916865,
+        "best_reference": "persistence",
+        "skill": 0.07661780928822148,
+        "p_better": 0.09281435472599096
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.41441304604183066,
+        "coverage80": 0.672209026128266,
+        "best_reference": "persistence",
+        "skill": 0.03344900680040508,
+        "p_better": 0.31723093967111093
+      }
+    },
+    "hhs10": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.17312099650295437,
+        "coverage80": 0.6793349168646081,
+        "best_reference": "persistence",
+        "skill": 0.045388650871476144,
+        "p_better": 0.20476562047175959
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.28657504622152813,
+        "coverage80": 0.6484560570071259,
+        "best_reference": "persistence",
+        "skill": -0.017032358930822333,
+        "p_better": 0.5918843880916596
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.5188123462746566,
+        "coverage80": 0.5700712589073634,
+        "best_reference": "persistence",
+        "skill": -0.14862603390984885,
+        "p_better": 0.9446956187093157
+      }
+    },
+    "hhs2": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.23014425071871866,
+        "coverage80": 0.8479809976247031,
+        "best_reference": "persistence",
+        "skill": 0.013983035271896593,
+        "p_better": 0.38087365149642166
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.3643083886947269,
+        "coverage80": 0.7624703087885986,
+        "best_reference": "persistence",
+        "skill": 0.037514532640657516,
+        "p_better": 0.2486209399407409
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.6244527049961976,
+        "coverage80": 0.672209026128266,
+        "best_reference": "persistence",
+        "skill": -0.025009002441221506,
+        "p_better": 0.6445076516176514
+      }
+    },
+    "hhs3": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.16090603193869815,
+        "coverage80": 0.8551068883610451,
+        "best_reference": "persistence",
+        "skill": 0.04833339821711391,
+        "p_better": 0.09546784838856036
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.2848160808631204,
+        "coverage80": 0.7505938242280285,
+        "best_reference": "persistence",
+        "skill": 0.029732693312092384,
+        "p_better": 0.2857758119845709
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.44553404887620973,
+        "coverage80": 0.6817102137767221,
+        "best_reference": "persistence",
+        "skill": 0.052298396296606264,
+        "p_better": 0.18044015119126944
+      }
+    },
+    "hhs4": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.20101629672973062,
+        "coverage80": 0.8693586698337292,
+        "best_reference": "persistence",
+        "skill": -0.00035910342217970737,
+        "p_better": 0.5034832775804835
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.3575812732153568,
+        "coverage80": 0.7387173396674585,
+        "best_reference": "persistence",
+        "skill": -0.004571282079765426,
+        "p_better": 0.5362838441898972
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.5850709474785415,
+        "coverage80": 0.6270783847980997,
+        "best_reference": "persistence",
+        "skill": -0.03972311830404607,
+        "p_better": 0.724823986577523
+      }
+    },
+    "hhs5": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.13385807048849305,
+        "coverage80": 0.8788598574821853,
+        "best_reference": "persistence",
+        "skill": 0.030554674200942378,
+        "p_better": 0.24275700709850845
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.2324945272648401,
+        "coverage80": 0.7862232779097387,
+        "best_reference": "persistence",
+        "skill": 0.0937779835367708,
+        "p_better": 0.03214972283078871
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.3955219806261336,
+        "coverage80": 0.6555819477434679,
+        "best_reference": "climatology",
+        "skill": 0.05963699168387626,
+        "p_better": 0.22325273544581486
+      }
+    },
+    "hhs6": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.28822915699961865,
+        "coverage80": 0.831353919239905,
+        "best_reference": "persistence",
+        "skill": -0.01086603497404326,
+        "p_better": 0.6057858106732606
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.4939716612756531,
+        "coverage80": 0.7292161520190024,
+        "best_reference": "persistence",
+        "skill": -0.09128178014947319,
+        "p_better": 0.9558662952308516
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.8366218646977223,
+        "coverage80": 0.6199524940617577,
+        "best_reference": "persistence",
+        "skill": -0.12525366163938445,
+        "p_better": 0.9620965413497418
+      }
+    },
+    "hhs7": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.20539923992966455,
+        "coverage80": 0.672209026128266,
+        "best_reference": "persistence",
+        "skill": 0.014869767432725722,
+        "p_better": 0.3759187260338719
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.34973493407963874,
+        "coverage80": 0.6104513064133017,
+        "best_reference": "persistence",
+        "skill": -0.012945283852998202,
+        "p_better": 0.5778342987635123
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.6064551448939935,
+        "coverage80": 0.5344418052256532,
+        "best_reference": "persistence",
+        "skill": -0.09174643914230662,
+        "p_better": 0.8401602311995859
+      }
+    },
+    "hhs8": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.15233440770213852,
+        "coverage80": 0.7624703087885986,
+        "best_reference": "persistence",
+        "skill": 0.020294677277801543,
+        "p_better": 0.3182664527555643
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.26031310203861924,
+        "coverage80": 0.7339667458432304,
+        "best_reference": "persistence",
+        "skill": 0.0026632236806470866,
+        "p_better": 0.482791787470926
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.4617072406527339,
+        "coverage80": 0.667458432304038,
+        "best_reference": "persistence",
+        "skill": -0.08502277724051899,
+        "p_better": 0.8507667517639402
+      }
+    },
+    "hhs9": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.1586299357519507,
+        "coverage80": 0.9049881235154394,
+        "best_reference": "persistence",
+        "skill": 0.05545660914319461,
+        "p_better": 0.04736144472641868
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.2742992173815775,
+        "coverage80": 0.7909738717339667,
+        "best_reference": "persistence",
+        "skill": 0.014318549637305278,
+        "p_better": 0.3717086212482412
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.44820452454297993,
+        "coverage80": 0.7030878859857482,
+        "best_reference": "persistence",
+        "skill": -0.02754090485417149,
+        "p_better": 0.6625679039390922
+      }
+    },
+    "nat": {
+      "wili_1wk": {
+        "n": 421,
+        "mean_crps": 0.14701296164840705,
+        "coverage80": 0.9477434679334917,
+        "best_reference": "persistence",
+        "skill": 0.018706732161332562,
+        "p_better": 0.32864831117058474
+      },
+      "wili_2wk": {
+        "n": 421,
+        "mean_crps": 0.26085673167688705,
+        "coverage80": 0.8646080760095012,
+        "best_reference": "persistence",
+        "skill": 0.04920417708259006,
+        "p_better": 0.17396563341083482
+      },
+      "wili_4wk": {
+        "n": 421,
+        "mean_crps": 0.43725926730550985,
+        "coverage80": 0.7529691211401425,
+        "best_reference": "persistence",
+        "skill": 0.05478515036823828,
+        "p_better": 0.19748988924815056
+      }
+    }
+  },
+  "data_source": "CDC ILINet wILI via Delphi Epidata (OBSERVED)",
+  "limits": [
+    "History uses finally revised values; real-time skill is lower for every forecaster.",
+    "Simulator settings were chosen on seasons before 2010/11.",
+    "A first holdout run lost at every horizon (1-week skill -0.10). A live forecast then showed the cause: the prior let the susceptible pool deplete several times too fast, so every outbreak was forecast to peak at once. The prior was corrected on pre-2010 seasons and the holdout rerun; this is a second look, not a pre-registered result.",
+    "Influenza-like illness in the United States only."
+  ],
+  "generated_at": "2026-12-21T02:25:46.258890+00:00",
+  "disclaimer": "Verification of simulated ranges against observed outcomes and naive references. A label describes the past track record of a simulator on a target; it is not a prediction and not advice.",
+  "runtime_seconds": 16.8
+}

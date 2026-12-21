@@ -7,6 +7,90 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
+The project now measures its simulators against naive references with
+proper scoring rules, and reports what each one earned. See
+`docs/domains.md` and `docs/market-skill.md`.
+
+### Added
+
+- **Forecast verification** (`core/evaluation/scoring.py`,
+  `verification.py`): fair CRPS, PIT, interval coverage, skill score,
+  Diebold-Mariano with Newey-West variance and the HLN correction.
+- **Skill-based trust** (`core/reality/skill_trust.py`): USE, CAUTION or
+  DO_NOT_USE from skill against the best reference plus calibration.
+- **Market simulator version 2**: stochastic fundamental
+  (`marketsim/fundamental.py`), market maker that re-centers on public
+  information, fast single-instrument core (`marketsim/fastsim.py`),
+  grounding in observed volatility through a measured response curve,
+  `baseline_001` scenario. Recalibrated under a new frozen prereg
+  (objective 1.80, was 3.71).
+- `eve-miro market-backtest vol-response|select-grounding|run|shocks`:
+  walk-forward backtest, and conditional verification of the shock
+  templates on historical event windows.
+- `eve-miro market-calibrate targets`: fit-period targets are built in
+  the repository; the calibration no longer depends on an outside file.
+- **Three new domains** behind one harness (`src/eve_miro/domains/`):
+  seismic (ETAS on the USGS catalogue), epidemic (seasonal SIR on CDC
+  ILINet), weather (issued forecast with error dressing, Open-Meteo).
+- `eve-miro verify <domain>|all|board` and the trust board
+  (`storage/verification/board.md`), which also lists what is simulated
+  but not verified.
+- `eve-miro simulate <domain>`: a range for a question now, next to the
+  reference ranges, with the trust label. `POST /simulate`,
+  `GET /verification/board`, and a Trust board section on the dashboard.
+- **Claude Code plugin** for the whole project
+  (`.claude-plugin/plugin.json`, `eve-miro-mcp`): tools `simulate`,
+  `trust_board`, `list_domains`.
+- `.github/workflows/weekly-verify.yml`: the weekly ledger, domain
+  verification and trust board run in CI and open a data-only PR.
+- `docs/research.md`: related work and how it shaped the design.
+
+### Changed
+
+- **`market-accumulate` scores a forecast, not a resemblance.** Each
+  week it makes the baseline forecast from 20 trading days ago and
+  scores it against the realized window and the references (ledger
+  schema 2). Shock scenarios are no longer compared with calm weeks.
+  The 77 schema 1 records stay in the ledger and are excluded from
+  trust.
+- Merged the open trust-loop fix (PR #87): mid fallback, calibrated
+  population, per-week seeds.
+
+### Fixed
+
+- The packaged dashboard (`src/eve_miro/api/static/index.html`) had
+  drifted from the served one and lacked the 1.1.0 HTML-escaping fix. The
+  two files are identical again and a test keeps them so.
+- The test suite rewrote `storage/market/latest_market_run.json` on
+  every run. Tests now write the dashboard summary to a temp directory
+  (`EVE_MIRO_MARKET_SUMMARY`).
+
+### Results (holdout, run of 2026-12-21)
+
+- Seismic, weekly counts: beats climatology by 6% (p = 0.013), 88%
+  coverage. **USE.** Largest-magnitude forecast: do not use.
+- Epidemic, 1 to 4 weeks: tied with persistence. **CAUTION.**
+- Market, 20 days: version 2 ties climatology on volatility, drawdown
+  and return (version 1 lost by 21%, 43% and 15%), but its volatility
+  interval is too wide (96% coverage). **DO_NOT_USE** by the calibration
+  rule.
+- Market stress templates: `rate_shock` and `macro_slide` describe
+  their event windows better than no shock; five others show no
+  evidence.
+- Weather: implemented, not yet verified (provider quota reached on the
+  first run).
+
+### Honest limitations
+
+- The seismic and epidemic simulators were each revised once after a
+  first holdout run; the market grounding was selected twice. Each case
+  is documented where the result is reported.
+- 37 independent dates for the market holdout is a small sample.
+- The LLM swarm (MiroFish/OASIS), politics and EVE's experience
+  selection remain unverified and are listed as such.
+
 ## [1.1.1] - 2026-10-13
 
 ### Security

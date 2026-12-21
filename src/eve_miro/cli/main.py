@@ -20,6 +20,8 @@ from typing import Any
 
 from eve_miro.cli.market_accumulate import cmd_market_accumulate
 from eve_miro.cli.market_backtest import cmd_market_backtest
+from eve_miro.cli.simulate import cmd_simulate
+from eve_miro.cli.verify import cmd_verify
 from eve_miro.cli.market_calibrate import cmd_market_calibrate
 from eve_miro.cli.market_sim import cmd_market_sim
 from eve_miro.paths import REPO_ROOT
@@ -123,6 +125,13 @@ Usage:
                            walk-forward backtest: score the simulator against
                            naive references (CRPS, skill, coverage) and decide
                            trust; see docs/market-skill.md
+  eve-miro simulate seismic|weather|epidemic|market [...]
+                           a range for a question right now, next to the naive
+                           references, with the simulator's trust label
+  eve-miro verify seismic|epidemic|weather|all|board
+                           score a simulated domain against observed outcomes
+                           and naive references; rebuild the trust board; see
+                           docs/domains.md
   eve-miro market-accumulate
                            weekly trust accumulation from live data: fetch live
                            bars, run all scenarios with calibrated params, align
@@ -602,6 +611,8 @@ COMMANDS = {
     "market-calibrate": cmd_market_calibrate,
     "market-accumulate": cmd_market_accumulate,
     "market-backtest": cmd_market_backtest,
+    "verify": cmd_verify,
+    "simulate": cmd_simulate,
     "api": cmd_api,
 }
 

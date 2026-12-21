@@ -1,0 +1,19 @@
+{
+  "name": "eve-miro",
+  "version": "1.2.0",
+  "description": "EVE-MIRO: simulate earthquakes, weather, epidemics and markets forward from live public data and get a range with a measured track record, never a bare prediction. Each simulator carries a trust label earned against observed outcomes and naive references.",
+  "author": {
+    "name": "fernandogarzaaa",
+    "url": "https://github.com/fernandogarzaaa"
+  },
+  "homepage": "https://github.com/fernandogarzaaa/EVE---MIRO",
+  "repository": "https://github.com/fernandogarzaaa/EVE---MIRO",
+  "license": "MIT",
+  "keywords": ["simulation", "forecast-verification", "earthquakes", "weather", "epidemics", "markets", "mcp"],
+  "mcpServers": {
+    "eve-miro": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp_launch.py"]
+    }
+  }
+}
