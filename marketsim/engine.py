@@ -35,6 +35,7 @@ from marketsim.agents import (
     MarketView,
     TraderAgent,
 )
+from marketsim.fundamental import FundamentalSpec, log_increments
 from marketsim.orderbook import LimitOrderBook, Order, Side, Trade
 
 MARKET_DISCLAIMER = (
@@ -102,6 +103,8 @@ class _InstrumentState:
     volume_history: list[float] = field(default_factory=list)
     trade_count_history: list[int] = field(default_factory=list)
     trade_range_history: list[float] = field(default_factory=list)
+    # Hourly log increments of the stochastic fundamental (empty: constant).
+    fundamental_increments: list[float] = field(default_factory=list)
 
 
 @dataclass
@@ -188,6 +191,18 @@ class MarketSimEngine:
                 symbol=sym, book=book, fair_value=fair_values.get(sym, price),
                 mid_history=[price],
             )
+
+        # Optional stochastic fundamental (model version 2). Absent or
+        # vol_daily=0 keeps the fair value constant, as in version 1.
+        try:
+            fundamental = FundamentalSpec.from_dict(conditions.get("fundamental"))
+        except (TypeError, ValueError) as exc:
+            raise EngineNotConfigured(f"marketsim: bad conditions.fundamental: {exc}") from exc
+        if fundamental.active:
+            for idx, inst in enumerate(instruments.values()):
+                inst.fundamental_increments = log_increments(
+                    fundamental, hours=int(hours), seed=int(seed) + idx * 7919
+                )
 
         mix = dict(conditions.get("agent_mix") or DEFAULT_AGENT_MIX)
         agent_kwargs = dict(conditions.get("agent_kwargs") or {})
@@ -360,6 +375,11 @@ class MarketSimEngine:
         hour = simulation.cursor_hour
         t = simulation.origin + timedelta(hours=hour)
         self._apply_interventions(simulation, state, hour)
+        for sym, inst in state.instruments.items():
+            if hour < len(inst.fundamental_increments):
+                spike = state.vol_spikes.get(sym)
+                mult = spike.multiplier if spike and hour < spike.until_hour else 1.0
+                inst.fair_value *= math.exp(inst.fundamental_increments[hour] * mult)
         step_trades: list[Trade] = self._apply_sell_pressure(state, hour)
 
         actions: list[AgentAction] = []

@@ -542,9 +542,9 @@ async def market_latest():
     404 when no run has been recorded yet. The file is written by the CLI;
     the API never fabricates market output.
     """
-    from eve_miro.paths import REPO_ROOT
+    from eve_miro.cli.market_sim import summary_path
 
-    path = REPO_ROOT / "storage" / "market" / "latest_market_run.json"
+    path = summary_path()
     if not path.is_file():
         raise HTTPException(
             404, "no market-sim run recorded yet (run: eve-miro market-sim)"

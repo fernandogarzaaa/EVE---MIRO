@@ -1,0 +1,267 @@
+{
+ "created": "2026-12-21",
+ "distance": {
+  "description": "Weighted sum of squared standardized errors over the moment vector. For moment i with simulated value s_i, target t_i and scale c_i: e_i = (s_i - t_i) / c_i. Objective J = sum_i w_i * e_i^2. Scales and weights are fixed below.",
+  "form": "weighted_sse"
+ },
+ "frozen": true,
+ "frozen_note": "Written before any version 2 optimization run. Changing moments, bounds, weights, or optimizer settings after seeing results invalidates the calibration. Any change requires a new dated prereg file.",
+ "method": "simulated_method_of_moments",
+ "model_version": 2,
+ "moments": [
+  {
+   "key": "log_return.std",
+   "scale": "abs_target",
+   "weight": 1.0
+  },
+  {
+   "key": "log_return.excess_kurtosis",
+   "scale": "max(abs_target, 1.0)",
+   "weight": 1.0
+  },
+  {
+   "key": "log_return.skew",
+   "scale": "1.0",
+   "weight": 0.5
+  },
+  {
+   "key": "abs_return_autocorr.lag1",
+   "scale": "max(abs_target, 0.05)",
+   "weight": 1.0
+  },
+  {
+   "key": "abs_return_autocorr.lag5",
+   "scale": "max(abs_target, 0.05)",
+   "weight": 1.0
+  },
+  {
+   "key": "abs_return_autocorr.lag10",
+   "scale": "max(abs_target, 0.05)",
+   "weight": 0.7
+  },
+  {
+   "key": "abs_return_autocorr.lag20",
+   "scale": "max(abs_target, 0.05)",
+   "weight": 0.5
+  },
+  {
+   "key": "realized_vol_annualized.rv5.mean",
+   "scale": "abs_target",
+   "weight": 1.0
+  },
+  {
+   "key": "realized_vol_annualized.rv5.std",
+   "scale": "abs_target",
+   "weight": 1.0
+  },
+  {
+   "key": "realized_vol_annualized.rv20.mean",
+   "scale": "abs_target",
+   "weight": 1.0
+  },
+  {
+   "key": "realized_vol_annualized.rv20.std",
+   "scale": "abs_target",
+   "weight": 1.0
+  },
+  {
+   "key": "realized_vol_annualized.rv5.percentile_mae",
+   "scale": "abs_target_mean",
+   "weight": 0.5
+  },
+  {
+   "key": "realized_vol_annualized.rv20.percentile_mae",
+   "scale": "abs_target_mean",
+   "weight": 0.5
+  },
+  {
+   "key": "hill_tail_index.left_5pct",
+   "scale": "abs_target",
+   "weight": 0.5
+  },
+  {
+   "key": "hill_tail_index.right_5pct",
+   "scale": "abs_target",
+   "weight": 0.5
+  },
+  {
+   "key": "log_return.mean",
+   "scale": "0.01",
+   "weight": 0.25
+  }
+ ],
+ "moments_note": "16 moments. Drawdown is a reported diagnostic only, not an optimized moment: the target max_drawdown_252d is computed over 252-day windows while the simulator runs 126-day windows, so the quantities are not directly comparable. Overnight-gap statistics are excluded: the hourly simulator has no overnight session. All moments are computed on simulated daily closes (mid at every 24th hourly step after warmup) with the same definitions as compute_targets.py in the calibration research directory.",
+ "optimizer": {
+  "fatol": 0.0001,
+  "max_evaluations": 600,
+  "max_evaluations_note": "Raised from 400 because the vector grew from 9 to 13 dimensions. Decided before any run.",
+  "method": "nelder_mead_scipy",
+  "restarts": [
+   {
+    "note": "Dicks and Gebbie recipe: local search plus stochastic global moves.",
+    "rounds": 3,
+    "type": "threshold_accepting"
+   }
+  ],
+  "xatol": 0.01
+ },
+ "parameters": [
+  {
+   "bound": [
+    2.0,
+    100.0
+   ],
+   "maps_to": "MarketMaker(spread_bps)",
+   "name": "mm_spread_bps",
+   "start": 20.0
+  },
+  {
+   "bound": [
+    0.0,
+    10.0
+   ],
+   "maps_to": "MarketMaker(skew_k)",
+   "name": "mm_skew_k",
+   "start": 2.0
+  },
+  {
+   "bound": [
+    5.0,
+    200.0
+   ],
+   "maps_to": "MarketMaker(size)",
+   "name": "mm_size",
+   "start": 25.0
+  },
+  {
+   "bound": [
+    0.05,
+    0.9
+   ],
+   "maps_to": "NoiseTrader(trade_prob)",
+   "name": "noise_trade_prob",
+   "start": 0.35
+  },
+  {
+   "bound": [
+    10.0,
+    300.0
+   ],
+   "maps_to": "NoiseTrader(size)",
+   "name": "noise_size",
+   "start": 50.0
+  },
+  {
+   "bound": [
+    2,
+    20
+   ],
+   "integer": true,
+   "maps_to": "MomentumTrader(lookback)",
+   "name": "momentum_lookback",
+   "start": 5
+  },
+  {
+   "bound": [
+    0.0005,
+    0.02
+   ],
+   "maps_to": "MomentumTrader(threshold)",
+   "name": "momentum_threshold",
+   "start": 0.003
+  },
+  {
+   "bound": [
+    0.002,
+    0.05
+   ],
+   "maps_to": "FundamentalTrader(tolerance)",
+   "name": "fund_tolerance",
+   "start": 0.01
+  },
+  {
+   "bound": [
+    0.5,
+    0.95
+   ],
+   "maps_to": "runner: noise agent fraction",
+   "name": "noise_frac",
+   "start": 0.85
+  },
+  {
+   "bound": [
+    0.0,
+    0.03
+   ],
+   "maps_to": "FundamentalSpec(vol_daily)",
+   "name": "fund_vol_daily",
+   "start": 0.008
+  },
+  {
+   "bound": [
+    0.0,
+    0.995
+   ],
+   "maps_to": "FundamentalSpec(vol_persist)",
+   "name": "fund_vol_persist",
+   "start": 0.9
+  },
+  {
+   "bound": [
+    0.0,
+    0.6
+   ],
+   "maps_to": "FundamentalSpec(volvol)",
+   "name": "fund_volvol",
+   "start": 0.2
+  },
+  {
+   "bound": [
+    0.0,
+    1.0
+   ],
+   "maps_to": "MarketMaker(info_weight)",
+   "name": "mm_info_weight",
+   "start": 0.5
+  }
+ ],
+ "parameters_fixed": {
+  "FundamentalTrader(fair_value)": "tracks the stochastic fundamental every hour",
+  "FundamentalTrader(size)": 100.0,
+  "MarketMaker(LADDER)": "((1.0, 1.0), (2.0, 4.0), (4.0, 16.0)) fixed",
+  "MomentumTrader(size)": 100.0,
+  "NoiseTrader side": "50/50 bid/ask",
+  "agents_note": "Total agents fixed at 32 for compute budget; only the noise fraction is calibrated. RMSC-04 ratios (1000 noise : 102 value : 12 momentum : 2 market makers) set the starting population prior.",
+  "agents_total": 32,
+  "mid_fallback": "no two-sided quote: hour VWAP if anything printed, else previous mid (marketsim/fastsim.py)"
+ },
+ "parameters_note": "13 free parameters: the 9 version 1 archetype parameters plus fund_vol_daily, fund_vol_persist, fund_volvol (the fundamental process) and mm_info_weight (how far the market maker re-centers its quotes on fair value). Bounds enforced by a logit transform to the unit hypercube.",
+ "simulation": {
+  "days": 126,
+  "note": "126 trading days balances moment quality (autocorr lag 20 needs 40+ consecutive days; Hill 5% tail needs 300+ pooled returns) against budget. At ~0.6s per replication, 3 replications is ~2s per objective evaluation; 400 evaluations is ~15 minutes.",
+  "replication_seeds": [
+   101,
+   202,
+   303
+  ],
+  "replications": 3,
+  "seed_note": "Fixed seeds per evaluation for a deterministic objective (common random numbers reduce optimizer chatter). Final validation reruns with fresh seeds.",
+  "steps_per_day": 24,
+  "warmup_days": 2
+ },
+ "supersedes": "experiments/market/calibration_prereg.json",
+ "targets": {
+  "diagnostic_ticker": "AAPL",
+  "fit_period": "2019-01-01..2023-12-31",
+  "fit_ticker": "SPY",
+  "holdout_note": "HOLDOUT (2024-01-01..latest) must not be read during fitting. The fitter accepts only the fit targets file; holdout statistics are computed once, after optimization, for the final validation table.",
+  "source": "storage/market/targets_fit.json, built by `eve-miro market-calibrate targets` (fit period only)"
+ },
+ "validation_plan": [
+  "After optimization, recompute all 16 moments on the HOLDOUT period from raw bars (never used in fitting) and report fit-period vs holdout-period moment errors side by side.",
+  "Degeneracy analysis: rerun optimization from 3 distinct starting points (bounds center, low corner, high corner). If final objectives agree within 10 percent but parameter vectors differ substantially, report parameter degeneracy and do not present a spuriously precise point estimate.",
+  "Report the drawdown diagnostic (simulated 126-day max drawdown vs target 252-day distribution) as context, not as a fitted moment.",
+  "Forecast validation, the test that matters: `eve-miro market-backtest` scores 20-day ensemble forecasts on the 2024+ holdout against climatological and random-walk references with the CRPS. The holdout is evaluated once, after the grounding rule is frozen on pre-2024 windows (experiments/market/grounding_prereg.json)."
+ ],
+ "why_v2": "Version 1 anchored the fundamental value to the initial price. A walk-forward backtest on the 2024+ holdout showed the resulting 20-day forecasts are under-dispersed and lose to a climatological reference on realized volatility, max drawdown and terminal return. Version 2 adds (a) an exogenous stochastic fundamental (marketsim/fundamental.py) and (b) a market maker that re-centers its quotes on public information (MarketMaker.info_weight). (b) was added after a mechanism diagnostic at the STARTING parameters, before any version 2 fit result existed: with quotes centered on the last mid only, a 6x increase in fundamental volatility raised simulated volatility by 1.7x and the price lagged fair value by a median 2.4 percent, so the fundamental could not be grounded. No holdout data informed this change. The moment list, scales, weights and fit period are unchanged from version 1."
+}

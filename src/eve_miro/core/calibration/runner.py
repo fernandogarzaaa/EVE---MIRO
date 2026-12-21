@@ -7,13 +7,18 @@ same order book directly and records hourly mids only: ~0.8s per
 126-day replication with 32 agents.
 
 Baseline dynamics only: no shock interventions. MSM calibrates the
-everyday market mechanism; shock scenarios are scored separately by the
-alignment module.
+everyday market mechanism; shock scenarios are scored separately.
+
+Two model versions share this entry point. A version 1 parameter vector
+(``fund_vol_daily == 0``) runs the original loop below, unchanged, so the
+committed version 1 calibration stays reproducible. A version 2 vector
+runs ``marketsim.fastsim`` with the stochastic fundamental.
 """
 
 from __future__ import annotations
 
 from marketsim.agents import MarketMaker, MarketView
+from marketsim.fastsim import Shock, simulate_path
 from marketsim.orderbook import LimitOrderBook, Order, Side
 
 from eve_miro.core.calibration.params import (
@@ -33,6 +38,8 @@ def simulate_daily_closes(
     symbol: str = "ACME",
     initial_price: float = 100.0,
     total_agents: int = AGENTS_TOTAL,
+    vol_scale: float = 1.0,
+    shocks: tuple[Shock, ...] = (),
 ) -> list[float]:
     """Run the baseline market and return daily closes (post-warmup).
 
@@ -47,6 +54,29 @@ def simulate_daily_closes(
         raise ValueError(f"warmup_days={warmup_days} invalid for days={days}")
     if initial_price <= 0:
         raise ValueError(f"initial_price must be positive, got {initial_price}")
+
+    if params.model_version >= 2:
+        path = simulate_path(
+            build_agents(params, symbol, seed, total_agents, initial_price),
+            hours=(warmup_days + days) * steps_per_day,
+            seed=seed,
+            initial_price=initial_price,
+            fundamental=params.fundamental_spec(vol_scale),
+            shocks=shocks,
+            steps_per_day=steps_per_day,
+            symbol=symbol,
+        )
+        closes = path.daily_closes(steps_per_day, skip_days=warmup_days)
+        if len(closes) != days:
+            raise RuntimeError(
+                f"runner produced {len(closes)} closes for {days} requested days"
+            )
+        return closes
+    if shocks or vol_scale != 1.0:
+        raise ValueError(
+            "shocks and vol_scale need a version 2 parameter vector "
+            "(fund_vol_daily > 0)"
+        )
 
     book = LimitOrderBook(symbol)
     book.add(

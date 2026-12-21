@@ -233,8 +233,6 @@ def test_health_and_metrics_empty():
 
 def test_market_tab_and_latest_endpoint(tmp_path, monkeypatch):
     """Market dashboard tab is served; /market/latest reflects the CLI run file."""
-    import eve_miro.paths
-
     client = TestClient(app)
     dash = client.get("/")
     assert dash.status_code == 200
@@ -261,7 +259,7 @@ def test_market_tab_and_latest_endpoint(tmp_path, monkeypatch):
     assert "SIMULATED" in body["disclaimer"]
 
     # Fail closed: no run file -> 404, never fabricated.
-    monkeypatch.setattr(eve_miro.paths, "REPO_ROOT", tmp_path)
+    monkeypatch.setenv("EVE_MIRO_MARKET_SUMMARY", str(tmp_path / "latest_market_run.json"))
     r2 = client.get("/market/latest")
     assert r2.status_code == 404
 

@@ -1,0 +1,39 @@
+# baseline_001: the everyday market, no shock.
+#
+# This is the only scenario that is a forecast in the ordinary sense: it
+# says what the next 20 trading days look like when nothing special is
+# assumed. It is therefore the only class scored unconditionally, every
+# week, against the realized window and against naive references (see
+# docs/market-skill.md). The shock templates in this directory are
+# verified conditionally on windows where a matching event happened.
+#
+# SIMULATED. Agent-based projection under stated assumptions, never a
+# forecast of market prices.
+name: market_baseline_001
+type: market
+disclaimer: >-
+  SIMULATED. Agent-based baseline projection under stated assumptions,
+  not a forecast of market prices. No intervention: archetypes trade
+  around a stochastic fundamental whose volatility is grounded in
+  observed trailing volatility at the information cutoff.
+initial_world:
+  source: world_state
+  timestamp: "2024-11-04T00:00:00Z"
+  region: global
+duration:
+  simulated_hours: 480
+agents:
+  population: 32
+conditions:
+  symbols:
+    - ACME
+  initial_prices:
+    ACME: 100.0
+  agent_mix:
+    market_maker: 0.03125
+    momentum: 0.03125
+    noise: 0.8125
+    fundamental: 0.125
+interventions: []
+random_seed: 202411
+information_cutoff: "2024-11-04T00:00:00Z"

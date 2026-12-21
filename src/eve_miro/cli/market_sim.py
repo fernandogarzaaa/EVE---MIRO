@@ -76,9 +76,20 @@ def fail(msg: str) -> int:
     return 1
 
 
-def summary_path() -> Path:
-    from eve_miro.paths import REPO_ROOT
+SUMMARY_ENV = "EVE_MIRO_MARKET_SUMMARY"
 
+
+def summary_path() -> Path:
+    """Where the dashboard's latest market run lives.
+
+    ``EVE_MIRO_MARKET_SUMMARY`` overrides it; the test suite points it at
+    a temp directory so a test run never rewrites the committed file.
+    """
+    import os
+
+    override = (os.environ.get(SUMMARY_ENV) or "").strip()
+    if override:
+        return Path(override)
     return REPO_ROOT / "storage" / "market" / "latest_market_run.json"
 
 
@@ -192,6 +203,7 @@ async def _run_scenario(
     experiment_id: str = "market-sim-cli",
     random_seed: int | None = None,
     population: int | None = None,
+    fundamental: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Run one market scenario and return the dashboard summary dict.
 
@@ -204,7 +216,9 @@ async def _run_scenario(
     draw instead of replaying the same seeded path every week.
     population overrides the scenario YAML population: the weekly job
     passes the calibrated population so the run stays at the operating
-    point the parameters were fitted at.
+    point the parameters were fitted at. fundamental is a
+    ``FundamentalSpec`` dict (model version 2, grounded by the caller);
+    absent keeps the fair value constant.
     """
     from marketsim.engine import MarketSimEngine
     from marketsim.scenarios import market_scenario
@@ -288,6 +302,7 @@ async def _run_scenario(
             agent_mix=agent_mix if agent_mix is not None else dict(conditions.get("agent_mix") or {}),
             agent_kwargs=agent_kwargs,
             interventions=interventions,
+            fundamental=fundamental,
         )
         engine = MarketSimEngine(scenario=sc)
         sim = await engine.initialize(world, Population(synthetic_n=population))

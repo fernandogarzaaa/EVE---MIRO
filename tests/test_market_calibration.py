@@ -61,11 +61,36 @@ def test_prereg_frozen_and_complete():
 
 def test_prereg_params_match_code():
     prereg = json.loads(PREREG_PATH.read_text(encoding="utf-8"))
-    assert [s["name"] for s in prereg["parameters"]] == list(PARAM_NAMES)
-    for spec, code in zip(prereg["parameters"], PARAM_SPECS):
+    # The version 1 prereg froze the first nine parameters; later model
+    # versions append to the table and never reorder or rebound them.
+    v1 = PARAM_SPECS[: len(prereg["parameters"])]
+    assert [s["name"] for s in prereg["parameters"]] == [c.name for c in v1]
+    for spec, code in zip(prereg["parameters"], v1):
         assert spec["bound"][0] == code.lo
         assert spec["bound"][1] == code.hi
         assert spec["start"] == code.start
+
+
+def test_prereg_v2_matches_code_and_keeps_v1_moments():
+    v1 = json.loads(PREREG_PATH.read_text(encoding="utf-8"))
+    v2 = json.loads(PREREG_PATH.with_name("calibration_prereg_v2.json").read_text(encoding="utf-8"))
+    assert v2["frozen"] is True and v2["model_version"] == 2
+    assert [s["name"] for s in v2["parameters"]] == list(PARAM_NAMES)
+    for spec, code in zip(v2["parameters"], PARAM_SPECS):
+        assert (spec["bound"][0], spec["bound"][1], spec["start"]) == (code.lo, code.hi, code.start)
+    assert v2["moments"] == v1["moments"]
+    assert v2["targets"]["fit_period"] == v1["targets"]["fit_period"]
+
+
+def test_v1_result_loads_as_version_1_and_reproduces():
+    from eve_miro.paths import REPO_ROOT
+
+    doc = json.loads((REPO_ROOT / "storage" / "market" / "calibration_result.json").read_text())
+    p = CalibrationParams.from_dict(doc["best"]["params"])
+    assert p.model_version == 1
+    assert p["mm_info_weight"] == 0.0 and p["fund_vol_daily"] == 0.0
+    a = simulate_daily_closes(p, days=6, seed=101)
+    assert a == simulate_daily_closes(p, days=6, seed=101)
 
 
 # -- parameter vector -----------------------------------------------------

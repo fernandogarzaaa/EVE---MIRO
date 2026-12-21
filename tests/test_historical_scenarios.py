@@ -95,7 +95,8 @@ def test_registry_lists_all_market_yamls():
         assert stem in found
     # market_closed_loop.yaml is an experiment doc, not a scenario.
     assert "market_closed_loop" not in found
-    assert len(found) == 7
+    assert "baseline_001" in found
+    assert len(found) == 8
 
 
 def test_registry_rejects_unknown_scenario_fail_closed():

@@ -10,6 +10,14 @@ os.environ["DATABASE_URL"] = ""
 os.environ["EVE_MIRO_ENGINES"] = "stub"
 os.environ.setdefault("MIROFISH_TIMEOUT_S", "120")
 
+# Tests must never rewrite committed data. The dashboard summary is the one
+# file the API and CLI write by default; send it to a throwaway directory.
+import tempfile  # noqa: E402
+
+os.environ["EVE_MIRO_MARKET_SUMMARY"] = os.path.join(
+    tempfile.mkdtemp(prefix="eve-miro-tests-"), "latest_market_run.json"
+)
+
 from eve_miro.api.state import reset_state  # noqa: E402
 
 

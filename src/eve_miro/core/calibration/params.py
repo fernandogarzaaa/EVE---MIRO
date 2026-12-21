@@ -1,7 +1,13 @@
 """Calibration parameter vector for the marketsim archetypes.
 
-The nine free parameters map onto existing archetype constructor kwargs
-(no duplication: a single PARAM_SPECS table is the source of truth).
+The free parameters map onto archetype constructor kwargs and, from
+model version 2, the fundamental process and the market maker's information
+weight (no duplication: a single
+PARAM_SPECS table is the source of truth). The first nine are the
+version 1 vector (``PARAM_SPECS_V1``); the last four drive
+``marketsim.fundamental`` and ``MarketMaker.info_weight`` and are zero in
+a version 1 result, which
+keeps the fair value constant and reproduces version 1 exactly.
 Bounds are enforced by a logit transform to the unit hypercube so the
 optimizer runs unconstrained. Integer parameters are rounded on use.
 """
@@ -11,6 +17,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from marketsim.fundamental import FundamentalSpec
 from marketsim.agents import (
     FundamentalTrader,
     MarketMaker,
@@ -36,6 +43,8 @@ class ParamSpec:
     start: float
     integer: bool = False
     maps_to: str = ""
+    # Value used when a stored result predates the parameter (None: required).
+    absent: float | None = None
 
 
 PARAM_SPECS: tuple[ParamSpec, ...] = (
@@ -48,7 +57,16 @@ PARAM_SPECS: tuple[ParamSpec, ...] = (
     ParamSpec("momentum_threshold", 0.0005, 0.02, 0.003, maps_to="MomentumTrader(threshold)"),
     ParamSpec("fund_tolerance", 0.002, 0.05, 0.01, maps_to="FundamentalTrader(tolerance)"),
     ParamSpec("noise_frac", 0.5, 0.95, 0.85, maps_to="runner: noise agent fraction"),
+    # -- model version 2: stochastic fundamental (marketsim.fundamental) --
+    ParamSpec("fund_vol_daily", 0.0, 0.03, 0.008, maps_to="FundamentalSpec(vol_daily)", absent=0.0),
+    ParamSpec("fund_vol_persist", 0.0, 0.995, 0.9, maps_to="FundamentalSpec(vol_persist)", absent=0.0),
+    ParamSpec("fund_volvol", 0.0, 0.6, 0.2, maps_to="FundamentalSpec(volvol)", absent=0.0),
+    # Version 2 also lets the market maker re-center on public information.
+    ParamSpec("mm_info_weight", 0.0, 1.0, 0.5, maps_to="MarketMaker(info_weight)", absent=0.0),
 )
+
+N_PARAMS_V1 = 9
+PARAM_SPECS_V1: tuple[ParamSpec, ...] = PARAM_SPECS[:N_PARAMS_V1]
 
 PARAM_NAMES: tuple[str, ...] = tuple(s.name for s in PARAM_SPECS)
 PARAM_INDEX: dict[str, int] = {s.name: i for i, s in enumerate(PARAM_SPECS)}
@@ -83,10 +101,15 @@ class CalibrationParams:
 
     @classmethod
     def from_dict(cls, d: dict[str, float]) -> "CalibrationParams":
-        try:
-            return cls(tuple(float(d[s.name]) for s in PARAM_SPECS))
-        except KeyError as exc:
-            raise ValueError(f"missing calibration parameter: {exc}") from exc
+        vals: list[float] = []
+        for s in PARAM_SPECS:
+            if s.name in d:
+                vals.append(float(d[s.name]))
+            elif s.absent is not None:
+                vals.append(float(s.absent))
+            else:
+                raise ValueError(f"missing calibration parameter: {s.name!r}")
+        return cls(tuple(vals))
 
     @classmethod
     def from_unit(cls, u: tuple[float, ...] | list[float]) -> "CalibrationParams":
@@ -117,6 +140,7 @@ class CalibrationParams:
             "spread_bps": self["mm_spread_bps"],
             "skew_k": self["mm_skew_k"],
             "size": self["mm_size"],
+            "info_weight": self["mm_info_weight"],
         }
 
     def noise_kwargs(self) -> dict[str, float]:
@@ -130,6 +154,19 @@ class CalibrationParams:
 
     def fundamental_kwargs(self, fair_value: float) -> dict[str, float]:
         return {"tolerance": self["fund_tolerance"], "fair_value": fair_value}
+
+    def fundamental_spec(self, vol_scale: float = 1.0) -> FundamentalSpec:
+        """Fundamental process for this vector (inactive for a v1 vector)."""
+        return FundamentalSpec(
+            vol_daily=self["fund_vol_daily"],
+            vol_persist=self["fund_vol_persist"],
+            volvol=self["fund_volvol"],
+            vol_scale=vol_scale,
+        )
+
+    @property
+    def model_version(self) -> int:
+        return 2 if self.fundamental_spec().active else 1
 
     def agent_counts(self, total: int = AGENTS_TOTAL) -> dict[str, int]:
         """Agent counts from noise_frac; remainder split by RMSC-04 ratios.

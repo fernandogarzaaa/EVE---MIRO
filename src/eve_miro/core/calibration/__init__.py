@@ -12,6 +12,7 @@ from eve_miro.core.calibration.params import (
     AGENTS_TOTAL,
     PARAM_NAMES,
     PARAM_SPECS,
+    PARAM_SPECS_V1,
     CalibrationParams,
     build_agents,
 )
@@ -22,6 +23,7 @@ __all__ = [
     "AGENTS_TOTAL",
     "PARAM_NAMES",
     "PARAM_SPECS",
+    "PARAM_SPECS_V1",
     "CalibrationParams",
     "Objective",
     "OptimizeResult",
