@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T03:10:08.280289+00:00",
+  "generated_at": "2026-12-21T11:49:02.586915+00:00",
   "verified": [
     {
       "domain": "market",
@@ -189,6 +189,11 @@
       "domain": "politics",
       "what": "election and public-opinion scenarios",
       "why_unverified": "No free, reliable outcome feed is wired in. Without outcomes and a reference (for example a polling average) a political simulation cannot be scored."
+    },
+    {
+      "domain": "funnel",
+      "what": "funnelsim: customer-funnel scenarios for a post-job SMS loop and speed-to-lead",
+      "why_unverified": "Projection only. Its baseline figures come from a proposal, not from observed outcomes, so there is nothing yet to score it against. It becomes verifiable once real funnel results (reviews, opt-outs, bookings) are recorded."
     },
     {
       "domain": "eve_experience_validation",

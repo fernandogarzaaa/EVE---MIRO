@@ -26,7 +26,8 @@ exists for four domains, and it is not flattering everywhere:
 | Weather | Peak wind and rain in 1 to 3 days? | forecast dressing | not verified yet |
 
 Simulated but **not verified**: the LLM agent swarm (MiroFish/OASIS),
-politics, and EVE's experience selection. They run and are labelled
+the funnel simulator (`funnelsim`), politics, and EVE's experience
+selection. They run and are labelled
 SIMULATED; nothing scores them against outcomes.
 
 Full results and method: `docs/domains.md`, `docs/market-skill.md`,
@@ -63,6 +64,7 @@ eve-miro/          data fabric, world state, API, dashboard (MIT)
 mirofish/          swarm simulation engine (AGPL-3.0, first-party)
 eve/               experience validation engine (MIT, first-party)
 marketsim/         market simulation engine (MIT, first-party)
+funnelsim/         funnel simulation engine (MIT, first-party, projection only)
 storage/market/        calibration, backtests, trust ledger
 storage/verification/  per-domain results and the trust board
 ```
