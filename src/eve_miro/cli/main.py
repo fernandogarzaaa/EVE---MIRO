@@ -19,6 +19,9 @@ from pathlib import Path
 from typing import Any
 
 from eve_miro.cli.market_accumulate import cmd_market_accumulate
+from eve_miro.cli.market_backtest import cmd_market_backtest
+from eve_miro.cli.simulate import cmd_simulate
+from eve_miro.cli.verify import cmd_verify
 from eve_miro.cli.market_calibrate import cmd_market_calibrate
 from eve_miro.cli.market_sim import cmd_market_sim
 from eve_miro.paths import REPO_ROOT
@@ -114,9 +117,21 @@ Usage:
   eve-miro run             live tiny closed loop (EVE_MIRO_ENGINES=in-tree, fail closed)
   eve-miro market-sim      offline market scenario run (fixtures): ground t0,
                            run marketsim shock, align vs held-out t1, print trust
-  eve-miro market-calibrate fit|validate
-                           MSM calibration of marketsim archetypes (fit) and
-                           holdout validation (validate); see docs/market-calibration.md
+  eve-miro market-calibrate targets|fit|validate|combine
+                           MSM calibration of marketsim archetypes: build fit
+                           targets, fit, holdout moment table; see
+                           docs/market-calibration.md
+  eve-miro market-backtest vol-response|select-grounding|run|shocks
+                           walk-forward backtest: score the simulator against
+                           naive references (CRPS, skill, coverage) and decide
+                           trust; see docs/market-skill.md
+  eve-miro simulate seismic|weather|epidemic|market [...]
+                           a range for a question right now, next to the naive
+                           references, with the simulator's trust label
+  eve-miro verify seismic|epidemic|weather|all|board
+                           score a simulated domain against observed outcomes
+                           and naive references; rebuild the trust board; see
+                           docs/domains.md
   eve-miro market-accumulate
                            weekly trust accumulation from live data: fetch live
                            bars, run all scenarios with calibrated params, align
@@ -595,6 +610,9 @@ COMMANDS = {
     "market-sim": cmd_market_sim,
     "market-calibrate": cmd_market_calibrate,
     "market-accumulate": cmd_market_accumulate,
+    "market-backtest": cmd_market_backtest,
+    "verify": cmd_verify,
+    "simulate": cmd_simulate,
     "api": cmd_api,
 }
 

@@ -1,6 +1,6 @@
 """EVE-MIRO: reality-grounded experiential simulation."""
 
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 
 from eve_miro.core.world.events import ProvenanceKind, WorldEvent
 from eve_miro.core.world.state import WorldState

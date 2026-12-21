@@ -1,0 +1,380 @@
+{
+  "horizon": 20,
+  "members": 30,
+  "max_events_per_class": 40,
+  "grounding": {
+    "weight": 0.5,
+    "trail": 20,
+    "long": 504,
+    "volvol_scale": 0.75
+  },
+  "classes": {
+    "sell_shock": {
+      "n_events": 40,
+      "n_dates": 39,
+      "first_event": "2019-01-02",
+      "last_event": "2026-11-17",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 39,
+          "template_mean_crps": 0.26099290743259335,
+          "baseline_mean_crps": 0.25790007178072993,
+          "climatology_mean_crps": 0.2782162115633198,
+          "skill_vs_baseline": -0.011992379957509236,
+          "skill_vs_climatology": 0.061906184524429086,
+          "p_better_than_baseline": 0.6810089828644355,
+          "coverage80": 0.65,
+          "holdout_n_dates": 18,
+          "holdout_skill_vs_baseline": -0.011281690469070682
+        },
+        "max_drawdown": {
+          "n_dates": 39,
+          "template_mean_crps": 0.07932151059192089,
+          "baseline_mean_crps": 0.07809593257266034,
+          "climatology_mean_crps": 0.08304507405067896,
+          "skill_vs_baseline": -0.015693237520664205,
+          "skill_vs_climatology": 0.04483786065969109,
+          "p_better_than_baseline": 0.7280634777958105,
+          "coverage80": 0.625,
+          "holdout_n_dates": 18,
+          "holdout_skill_vs_baseline": 0.0021654177400639574
+        },
+        "terminal_return": {
+          "n_dates": 39,
+          "template_mean_crps": 0.10665710070904495,
+          "baseline_mean_crps": 0.11013670926707383,
+          "climatology_mean_crps": 0.11278580160805621,
+          "skill_vs_baseline": 0.03159354025723682,
+          "skill_vs_climatology": 0.05433929458877462,
+          "p_better_than_baseline": 0.19302476142578293,
+          "coverage80": 0.5,
+          "holdout_n_dates": 18,
+          "holdout_skill_vs_baseline": 0.09367346566326051
+        }
+      },
+      "verdict": "NO_EVIDENCE",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 172,
+      "scenario": "sell_shock_001"
+    },
+    "volatility_spike": {
+      "n_events": 40,
+      "n_dates": 38,
+      "first_event": "2019-04-05",
+      "last_event": "2026-11-16",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 38,
+          "template_mean_crps": 0.18402695317632753,
+          "baseline_mean_crps": 0.21026093723622077,
+          "climatology_mean_crps": 0.22636159271880607,
+          "skill_vs_baseline": 0.12476870123726447,
+          "skill_vs_climatology": 0.18702218443509555,
+          "p_better_than_baseline": 2.007620508466725e-05,
+          "coverage80": 0.85,
+          "holdout_n_dates": 16,
+          "holdout_skill_vs_baseline": 0.2143659248907832
+        },
+        "max_drawdown": {
+          "n_dates": 38,
+          "template_mean_crps": 0.06019462014395413,
+          "baseline_mean_crps": 0.058262361211733206,
+          "climatology_mean_crps": 0.06386835677872639,
+          "skill_vs_baseline": -0.03316478927448263,
+          "skill_vs_climatology": 0.057520450189442296,
+          "p_better_than_baseline": 0.9015789531901124,
+          "coverage80": 0.85,
+          "holdout_n_dates": 16,
+          "holdout_skill_vs_baseline": -0.08657966555238139
+        },
+        "terminal_return": {
+          "n_dates": 38,
+          "template_mean_crps": 0.13109034156224655,
+          "baseline_mean_crps": 0.13505029284192308,
+          "climatology_mean_crps": 0.12816900328656958,
+          "skill_vs_baseline": 0.02932204881859579,
+          "skill_vs_climatology": -0.022792860994208075,
+          "p_better_than_baseline": 0.1868182043232361,
+          "coverage80": 0.35,
+          "holdout_n_dates": 16,
+          "holdout_skill_vs_baseline": 0.017507498337142047
+        }
+      },
+      "verdict": "NO_EVIDENCE",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 172,
+      "scenario": "vol_spike_001"
+    },
+    "rate_shock": {
+      "n_events": 40,
+      "n_dates": 33,
+      "first_event": "2019-05-14",
+      "last_event": "2026-03-06",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 33,
+          "template_mean_crps": 0.1299879887769811,
+          "baseline_mean_crps": 0.1680726058942711,
+          "climatology_mean_crps": 0.19354052407586436,
+          "skill_vs_baseline": 0.22659621961979792,
+          "skill_vs_climatology": 0.32836810586485665,
+          "p_better_than_baseline": 0.023000350974850134,
+          "coverage80": 0.425,
+          "holdout_n_dates": 11,
+          "holdout_skill_vs_baseline": 0.30677897629896866
+        },
+        "max_drawdown": {
+          "n_dates": 33,
+          "template_mean_crps": 0.06001430473863348,
+          "baseline_mean_crps": 0.104187998196168,
+          "climatology_mean_crps": 0.11934269887591786,
+          "skill_vs_baseline": 0.42398063330061386,
+          "skill_vs_climatology": 0.49712629843379763,
+          "p_better_than_baseline": 1.8950333622011706e-10,
+          "coverage80": 0.55,
+          "holdout_n_dates": 11,
+          "holdout_skill_vs_baseline": 0.5340384208689088
+        },
+        "terminal_return": {
+          "n_dates": 33,
+          "template_mean_crps": 0.07423623035133582,
+          "baseline_mean_crps": 0.12467526535913497,
+          "climatology_mean_crps": 0.13917510802813152,
+          "skill_vs_baseline": 0.4045632857688839,
+          "skill_vs_climatology": 0.4665983637222655,
+          "p_better_than_baseline": 5.45070328851511e-07,
+          "coverage80": 0.575,
+          "holdout_n_dates": 11,
+          "holdout_skill_vs_baseline": 0.4367625105746339
+        }
+      },
+      "verdict": "DESCRIBES_EVENTS",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 40,
+      "scenario": "rate_shock_001"
+    },
+    "earn_gap_down": {
+      "n_events": 40,
+      "n_dates": 36,
+      "first_event": "2019-04-25",
+      "last_event": "2026-11-17",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 36,
+          "template_mean_crps": 0.4584402693267971,
+          "baseline_mean_crps": 0.28645813239622725,
+          "climatology_mean_crps": 0.3109250030529372,
+          "skill_vs_baseline": -0.6003744264194433,
+          "skill_vs_climatology": -0.4744400251682055,
+          "p_better_than_baseline": 0.983071405526363,
+          "coverage80": 0.175,
+          "holdout_n_dates": 17,
+          "holdout_skill_vs_baseline": -0.8227442888277574
+        },
+        "max_drawdown": {
+          "n_dates": 36,
+          "template_mean_crps": 0.10727406950909074,
+          "baseline_mean_crps": 0.10884651039010894,
+          "climatology_mean_crps": 0.11708565874269018,
+          "skill_vs_baseline": 0.01444640600220004,
+          "skill_vs_climatology": 0.08379838606162338,
+          "p_better_than_baseline": 0.4672858757645981,
+          "coverage80": 0.1,
+          "holdout_n_dates": 17,
+          "holdout_skill_vs_baseline": -0.1935650903496291
+        },
+        "terminal_return": {
+          "n_dates": 36,
+          "template_mean_crps": 0.1448752352964798,
+          "baseline_mean_crps": 0.15228476953659997,
+          "climatology_mean_crps": 0.16009447639468613,
+          "skill_vs_baseline": 0.04865577997502479,
+          "skill_vs_climatology": 0.09506412364087957,
+          "p_better_than_baseline": 0.3927755999520974,
+          "coverage80": 0.225,
+          "holdout_n_dates": 17,
+          "holdout_skill_vs_baseline": 0.028066218002653076
+        }
+      },
+      "verdict": "NO_EVIDENCE",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 89,
+      "scenario": "earn_gap_down_001"
+    },
+    "earn_gap_snapback": {
+      "n_events": 37,
+      "n_dates": 26,
+      "first_event": "2019-01-02",
+      "last_event": "2026-11-19",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 26,
+          "template_mean_crps": 0.23055024784321798,
+          "baseline_mean_crps": 0.23269748969075138,
+          "climatology_mean_crps": 0.3089049069340296,
+          "skill_vs_baseline": 0.009227610707734812,
+          "skill_vs_climatology": 0.2536530088450334,
+          "p_better_than_baseline": 0.41043066324910266,
+          "coverage80": 0.5405405405405406,
+          "holdout_n_dates": 11,
+          "holdout_skill_vs_baseline": 0.0961620509609874
+        },
+        "max_drawdown": {
+          "n_dates": 26,
+          "template_mean_crps": 0.03582148757238323,
+          "baseline_mean_crps": 0.0375244247607046,
+          "climatology_mean_crps": 0.04502113434572862,
+          "skill_vs_baseline": 0.045382099770512,
+          "skill_vs_climatology": 0.2043406259535574,
+          "p_better_than_baseline": 0.17935750934098285,
+          "coverage80": 0.8378378378378378,
+          "holdout_n_dates": 11,
+          "holdout_skill_vs_baseline": 0.11085369570935233
+        },
+        "terminal_return": {
+          "n_dates": 26,
+          "template_mean_crps": 0.05670810223026504,
+          "baseline_mean_crps": 0.05751673060265632,
+          "climatology_mean_crps": 0.059210195964939386,
+          "skill_vs_baseline": 0.014059011420129996,
+          "skill_vs_climatology": 0.04225781884180779,
+          "p_better_than_baseline": 0.42093793092197557,
+          "coverage80": 0.6486486486486487,
+          "holdout_n_dates": 11,
+          "holdout_skill_vs_baseline": 0.04756399283824064
+        }
+      },
+      "verdict": "NO_EVIDENCE",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 37,
+      "scenario": "earn_gap_snapback_001"
+    },
+    "sector_flash": {
+      "n_events": 40,
+      "n_dates": 24,
+      "first_event": "2019-01-02",
+      "last_event": "2026-11-04",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 24,
+          "template_mean_crps": 0.2236204141093879,
+          "baseline_mean_crps": 0.21754283372523234,
+          "climatology_mean_crps": 0.27330769975039376,
+          "skill_vs_baseline": -0.027937396420200544,
+          "skill_vs_climatology": 0.181799801785256,
+          "p_better_than_baseline": 0.765277730284086,
+          "coverage80": 0.475,
+          "holdout_n_dates": 9,
+          "holdout_skill_vs_baseline": -0.07830814884099135
+        },
+        "max_drawdown": {
+          "n_dates": 24,
+          "template_mean_crps": 0.04073481115537703,
+          "baseline_mean_crps": 0.042762527918991156,
+          "climatology_mean_crps": 0.05229634995167271,
+          "skill_vs_baseline": 0.0474180751768325,
+          "skill_vs_climatology": 0.2210773563925541,
+          "p_better_than_baseline": 0.11487747617539736,
+          "coverage80": 0.725,
+          "holdout_n_dates": 9,
+          "holdout_skill_vs_baseline": 0.025268307028441517
+        },
+        "terminal_return": {
+          "n_dates": 24,
+          "template_mean_crps": 0.053218094611141,
+          "baseline_mean_crps": 0.05127399528020163,
+          "climatology_mean_crps": 0.06198996859728532,
+          "skill_vs_baseline": -0.03791589323818578,
+          "skill_vs_climatology": 0.14150473350180826,
+          "p_better_than_baseline": 0.8624422539689984,
+          "coverage80": 0.725,
+          "holdout_n_dates": 9,
+          "holdout_skill_vs_baseline": -0.0506068902039607
+        }
+      },
+      "verdict": "NO_EVIDENCE",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 50,
+      "scenario": "sector_flash_001"
+    },
+    "macro_slide": {
+      "n_events": 40,
+      "n_dates": 20,
+      "first_event": "2019-03-08",
+      "last_event": "2026-11-16",
+      "targets": {
+        "realized_vol": {
+          "n_dates": 20,
+          "template_mean_crps": 0.20044356499365085,
+          "baseline_mean_crps": 0.28549931366023307,
+          "climatology_mean_crps": 0.31708116605389003,
+          "skill_vs_baseline": 0.29791927544808505,
+          "skill_vs_climatology": 0.3678477738422845,
+          "p_better_than_baseline": 1.0270259158709977e-07,
+          "coverage80": 0.475,
+          "holdout_n_dates": 9,
+          "holdout_skill_vs_baseline": 0.41036943791826763
+        },
+        "max_drawdown": {
+          "n_dates": 20,
+          "template_mean_crps": 0.07775919871014281,
+          "baseline_mean_crps": 0.1139607595238669,
+          "climatology_mean_crps": 0.12903849722488234,
+          "skill_vs_baseline": 0.3176668966140259,
+          "skill_vs_climatology": 0.3973953480361162,
+          "p_better_than_baseline": 2.4251370496791446e-08,
+          "coverage80": 0.5,
+          "holdout_n_dates": 9,
+          "holdout_skill_vs_baseline": 0.42228655455963626
+        },
+        "terminal_return": {
+          "n_dates": 20,
+          "template_mean_crps": 0.10459836527591912,
+          "baseline_mean_crps": 0.1442835676663932,
+          "climatology_mean_crps": 0.16280682075649017,
+          "skill_vs_baseline": 0.27505004923521603,
+          "skill_vs_climatology": 0.3575308160315551,
+          "p_better_than_baseline": 0.00013438267561698686,
+          "coverage80": 0.45,
+          "holdout_n_dates": 9,
+          "holdout_skill_vs_baseline": 0.34687792829611674
+        }
+      },
+      "verdict": "DESCRIBES_EVENTS",
+      "verdict_basis": "max_drawdown CRPS of the shock template vs the no-shock baseline simulator on event windows, Diebold-Mariano at 0.05, minimum 10 event dates",
+      "events_detected": 44,
+      "scenario": "macro_slide_001"
+    }
+  },
+  "note": "Conditional verification: windows were selected because an event of the class occurred. Results say whether a template describes such windows, never how likely the event is.",
+  "universe": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "BA",
+    "CRM",
+    "DIS",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "JPM",
+    "META",
+    "MSFT",
+    "NFLX",
+    "NKE",
+    "NVDA",
+    "ORCL",
+    "PANW",
+    "PFE",
+    "QQQ",
+    "SPY",
+    "TSLA",
+    "UNH",
+    "WMT",
+    "XOM"
+  ],
+  "generated_at": "2026-12-21T03:07:05.019962+00:00",
+  "runtime_seconds": 285.2,
+  "disclaimer": "Backtest of simulated return distributions against realized windows. It measures calibration and skill relative to naive references; it is not a forecast of market prices and not investment advice."
+}

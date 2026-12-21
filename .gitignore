@@ -28,3 +28,7 @@ mirofish/backend/uploads/local_graphs/
 
 # Live loop output (not source)
 data/live_loop_result.json
+
+# market backtest bar cache (provider data, not redistributed)
+data/market_cache/
+data/verification_cache/

@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-21T03:10:08.280289+00:00",
+  "verified": [
+    {
+      "domain": "market",
+      "question": "Over the next 20 trading days, how volatile will a stock index or large stock be and how deep is its worst drawdown?",
+      "model": "sim_v2_grounded",
+      "recommendation": "DO_NOT_USE",
+      "reason": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes",
+      "period": {
+        "start": "2024-01-01",
+        "end": "2026-12-18"
+      },
+      "n_dates": 37,
+      "targets": {
+        "realized_vol": {
+          "recommendation": "DO_NOT_USE",
+          "skill_vs_best_reference": -0.04198034674739359,
+          "best_reference": "climatology",
+          "coverage80": 0.9594594594594594,
+          "n_dates": 37,
+          "reason": "miscalibrated: 80% interval covered 96% of outcomes"
+        },
+        "max_drawdown": {
+          "recommendation": "CAUTION",
+          "skill_vs_best_reference": 0.007477068314501789,
+          "best_reference": "climatology",
+          "coverage80": 0.8581081081081081,
+          "n_dates": 37,
+          "reason": "not distinguishable from climatology (skill +0.01)"
+        },
+        "terminal_return": {
+          "recommendation": "CAUTION",
+          "skill_vs_best_reference": -0.021294781080653635,
+          "best_reference": "climatology",
+          "coverage80": 0.8175675675675675,
+          "n_dates": 37,
+          "reason": "not distinguishable from climatology (skill -0.02)"
+        }
+      },
+      "limits": [
+        "Volatility and drawdown ranges only. No price direction: terminal return is reported and never decides.",
+        "Calibrated on SPY 2019-2023; the holdout starts 2024-01-01."
+      ],
+      "generated_at": "2026-12-21T03:02:01.596297+00:00"
+    },
+    {
+      "domain": "seismic",
+      "question": "How many earthquakes at or above the completeness magnitude will a region see in the next 7 days, and how large is the biggest?",
+      "model": "etas",
+      "recommendation": "USE",
+      "reason": "decided by count: significantly better than climatology (skill +0.06, p=0.013)",
+      "period": {
+        "start": "2018-01-01",
+        "end": "2026-12-21"
+      },
+      "n_dates": 468,
+      "targets": {
+        "count": {
+          "recommendation": "USE",
+          "skill_vs_best_reference": 0.05916996974861832,
+          "best_reference": "climatology",
+          "coverage80": 0.8810541310541311,
+          "n_dates": 468,
+          "reason": "significantly better than climatology (skill +0.06, p=0.013)"
+        },
+        "max_magnitude": {
+          "recommendation": "DO_NOT_USE",
+          "skill_vs_best_reference": -0.01645984576278381,
+          "best_reference": "climatology",
+          "coverage80": 0.7702991452991453,
+          "n_dates": 468,
+          "reason": "significantly worse than climatology (skill -0.02, p=0.002)"
+        }
+      },
+      "limits": [
+        "Rates and sizes for a region and a week. Never the time, place or magnitude of a specific earthquake.",
+        "Parameters are refitted each 1 January on earlier events only; no forecast ever sees later data.",
+        "A first run with one fit frozen at 2017 tied the reference (pooled count skill -0.03) and produced an unstable fit for one region; yearly refitting with a stability cap was adopted after seeing that. Treat the result as a second look, not a pre-registered one.",
+        "Temporal model: no spatial structure inside a region."
+      ],
+      "generated_at": "2026-12-21T02:28:22.280653+00:00"
+    },
+    {
+      "domain": "epidemic",
+      "question": "What share of outpatient visits will be for influenza-like illness 1, 2 and 4 weeks from now?",
+      "model": "sir",
+      "recommendation": "CAUTION",
+      "reason": "decided by wili_1wk: not distinguishable from persistence (skill +0.02)",
+      "period": {
+        "start": "201040",
+        "end": "202649"
+      },
+      "n_dates": 421,
+      "targets": {
+        "wili_1wk": {
+          "recommendation": "CAUTION",
+          "skill_vs_best_reference": 0.024927878606879728,
+          "best_reference": "persistence",
+          "coverage80": 0.8250917728352408,
+          "n_dates": 421,
+          "reason": "not distinguishable from persistence (skill +0.02)"
+        },
+        "wili_2wk": {
+          "recommendation": "CAUTION",
+          "skill_vs_best_reference": 0.009426717297723264,
+          "best_reference": "persistence",
+          "coverage80": 0.7417404448283308,
+          "n_dates": 421,
+          "reason": "not distinguishable from persistence (skill +0.01)"
+        },
+        "wili_4wk": {
+          "recommendation": "CAUTION",
+          "skill_vs_best_reference": -0.03703236512958474,
+          "best_reference": "persistence",
+          "coverage80": 0.6506154178363205,
+          "n_dates": 421,
+          "reason": "not distinguishable from persistence (skill -0.04)"
+        }
+      },
+      "limits": [
+        "History uses finally revised values; real-time skill is lower for every forecaster.",
+        "Simulator settings were chosen on seasons before 2010/11.",
+        "A first holdout run lost at every horizon (1-week skill -0.10). A live forecast then showed the cause: the prior let the susceptible pool deplete several times too fast, so every outbreak was forecast to peak at once. The prior was corrected on pre-2010 seasons and the holdout rerun; this is a second look, not a pre-registered result.",
+        "Influenza-like illness in the United States only."
+      ],
+      "generated_at": "2026-12-21T02:25:46.258890+00:00"
+    }
+  ],
+  "market_stress_templates": [
+    {
+      "scenario_class": "sell_shock",
+      "scenario": "sell_shock_001",
+      "verdict": "NO_EVIDENCE",
+      "n_events": 40,
+      "drawdown_skill_vs_no_shock": -0.015693237520664205
+    },
+    {
+      "scenario_class": "volatility_spike",
+      "scenario": "vol_spike_001",
+      "verdict": "NO_EVIDENCE",
+      "n_events": 40,
+      "drawdown_skill_vs_no_shock": -0.03316478927448263
+    },
+    {
+      "scenario_class": "rate_shock",
+      "scenario": "rate_shock_001",
+      "verdict": "DESCRIBES_EVENTS",
+      "n_events": 40,
+      "drawdown_skill_vs_no_shock": 0.42398063330061386
+    },
+    {
+      "scenario_class": "earn_gap_down",
+      "scenario": "earn_gap_down_001",
+      "verdict": "NO_EVIDENCE",
+      "n_events": 40,
+      "drawdown_skill_vs_no_shock": 0.01444640600220004
+    },
+    {
+      "scenario_class": "earn_gap_snapback",
+      "scenario": "earn_gap_snapback_001",
+      "verdict": "NO_EVIDENCE",
+      "n_events": 37,
+      "drawdown_skill_vs_no_shock": 0.045382099770512
+    },
+    {
+      "scenario_class": "sector_flash",
+      "scenario": "sector_flash_001",
+      "verdict": "NO_EVIDENCE",
+      "n_events": 40,
+      "drawdown_skill_vs_no_shock": 0.0474180751768325
+    },
+    {
+      "scenario_class": "macro_slide",
+      "scenario": "macro_slide_001",
+      "verdict": "DESCRIBES_EVENTS",
+      "n_events": 40,
+      "drawdown_skill_vs_no_shock": 0.3176668966140259
+    }
+  ],
+  "market_stress_note": "Conditional verification: windows were selected because an event of the class occurred. Results say whether a template describes such windows, never how likely the event is.",
+  "unverified": [
+    {
+      "domain": "typhoon_evacuation_swarm",
+      "what": "MiroFish/OASIS agents reacting to a typhoon warning on simulated social platforms",
+      "why_unverified": "No public outcome series (evacuation counts, congestion) is ingested to score the swarm against, and no live end-to-end run has been recorded."
+    },
+    {
+      "domain": "politics",
+      "what": "election and public-opinion scenarios",
+      "why_unverified": "No free, reliable outcome feed is wired in. Without outcomes and a reference (for example a polling average) a political simulation cannot be scored."
+    },
+    {
+      "domain": "eve_experience_validation",
+      "what": "EVE's judgement of which simulated experiences are worth keeping",
+      "why_unverified": "Heuristic selection with no observed ground truth in this loop."
+    }
+  ],
+  "rule": "USE: significantly better than the best naive reference and calibrated. CAUTION: not distinguishable from it. DO_NOT_USE: significantly worse, miscalibrated, or too little evidence. See src/eve_miro/core/reality/skill_trust.py.",
+  "disclaimer": "Verification of simulated ranges against observed outcomes and naive references. A label describes the past track record of a simulator on a target; it is not a prediction and not advice."
+}

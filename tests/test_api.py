@@ -233,8 +233,6 @@ def test_health_and_metrics_empty():
 
 def test_market_tab_and_latest_endpoint(tmp_path, monkeypatch):
     """Market dashboard tab is served; /market/latest reflects the CLI run file."""
-    import eve_miro.paths
-
     client = TestClient(app)
     dash = client.get("/")
     assert dash.status_code == 200
@@ -261,7 +259,7 @@ def test_market_tab_and_latest_endpoint(tmp_path, monkeypatch):
     assert "SIMULATED" in body["disclaimer"]
 
     # Fail closed: no run file -> 404, never fabricated.
-    monkeypatch.setattr(eve_miro.paths, "REPO_ROOT", tmp_path)
+    monkeypatch.setenv("EVE_MIRO_MARKET_SUMMARY", str(tmp_path / "latest_market_run.json"))
     r2 = client.get("/market/latest")
     assert r2.status_code == 404
 
@@ -323,3 +321,45 @@ def test_market_run_accepts_historical_scenario():
     assert body["alignment"]["scenario_class"] == "earn_gap_down"
     assert "earn_gap_down" in body["trust"]
     assert "SIMULATED" in body["disclaimer"]
+
+
+def test_verification_board_endpoint_lists_unverified_domains():
+    client = TestClient(app)
+    r = client.get("/verification/board")
+    assert r.status_code == 200
+    body = r.json()
+    assert {"verified", "unverified", "rule", "disclaimer"} <= set(body)
+    assert "politics" in {u["domain"] for u in body["unverified"]}
+    for entry in body["verified"]:
+        assert entry["recommendation"] in {"USE", "CAUTION", "DO_NOT_USE"}
+
+
+def test_simulate_endpoint_rejects_bad_input_without_running_anything():
+    client = TestClient(app)
+    assert client.post("/simulate", json={"domain": "atlantis"}).status_code == 400
+    assert client.post("/simulate", json={"domain": "seismic", "series": "atlantis"}).status_code == 400
+    # path-like scenario ids never reach the filesystem
+    r = client.post("/simulate", json={"domain": "market", "market_scenario": "../../etc/passwd"})
+    assert r.status_code == 422
+    assert client.post("/simulate", json={"domain": "seismic", "mainshock_magnitude": 12}).status_code == 422
+
+
+def test_dashboard_has_trust_board_and_escapes_server_strings():
+    client = TestClient(app)
+    html = client.get("/").text
+    assert "board-body" in html and "refreshBoard" in html
+    assert "function esc(" in html
+    # every server-provided string in the board goes through esc()
+    board = html[html.index("async function refreshBoard") : html.index("function trustBadge")]
+    for field in ("e.domain", "e.reason", "u.why_unverified", "s.verdict", "b.disclaimer"):
+        assert f"esc({field})" in board
+
+
+def test_packaged_dashboard_is_the_same_file_as_the_served_one():
+    """The wheel ships api/static/index.html; a checkout serves apps/dashboard.
+    They drifted once, and the packaged copy missed the HTML-escaping fix."""
+    from eve_miro.paths import REPO_ROOT
+
+    served = (REPO_ROOT / "apps" / "dashboard" / "index.html").read_text()
+    packaged = (REPO_ROOT / "src" / "eve_miro" / "api" / "static" / "index.html").read_text()
+    assert served == packaged

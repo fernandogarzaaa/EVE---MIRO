@@ -48,8 +48,8 @@ from eve_miro.core.calibration.moments import (
 )
 from eve_miro.paths import REPO_ROOT
 
-DEFAULT_PREREG = REPO_ROOT / "experiments" / "market" / "calibration_prereg.json"
-DEFAULT_OUT = REPO_ROOT / "storage" / "market" / "calibration_result.json"
+DEFAULT_PREREG = REPO_ROOT / "experiments" / "market" / "calibration_prereg_v2.json"
+DEFAULT_OUT = REPO_ROOT / "storage" / "market" / "calibration_result_v2.json"
 
 
 def fail(msg: str) -> int:
@@ -412,6 +412,42 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_targets(args: argparse.Namespace) -> int:
+    """Fetch daily closes and write fit-period targets (never holdout stats)."""
+    from eve_miro.core.calibration.build_targets import FIT_END, FIT_START, build_fit_targets
+    from eve_miro.providers.markets_bars import download_history
+
+    closes: dict[str, list[tuple[str, float]]] = {}
+    for ticker in args.tickers:
+        try:
+            payload = download_history(ticker, period=args.period, interval="1d")
+        except Exception as exc:
+            return fail(f"bars fetch failed for {ticker}: {exc}")
+        rows = [
+            (str(b["date"])[:10], float(b["close"]))
+            for b in (payload.get("bars") or [])
+            if isinstance(b.get("close"), (int, float)) and b.get("date")
+        ]
+        if not rows:
+            return fail(f"no bars for {ticker}")
+        closes[ticker] = rows
+    try:
+        targets = build_fit_targets(
+            closes, fit_start=FIT_START, fit_end=FIT_END,
+            source="yfinance daily closes via eve_miro.providers.markets_bars",
+        )
+    except ValueError as exc:
+        return fail(str(exc))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(targets, indent=2), encoding="utf-8")
+    for ticker in args.tickers:
+        print(f"{ticker}: {targets[ticker]['n_bars_fit']} fit-period closes "
+              f"({FIT_START}..{FIT_END}), daily std {targets[ticker]['log_return']['std']:.5f}")
+    print(f"fit targets written to {out}")
+    return 0
+
+
 def cmd_market_calibrate(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="eve-miro market-calibrate")
     sub = parser.add_subparsers(dest="mode", required=True)
@@ -428,6 +464,11 @@ def cmd_market_calibrate(argv: list[str] | None = None) -> int:
     p_val.add_argument("--result", required=True, help="calibration result JSON from fit")
     p_val.add_argument("--raw-dir", required=True, help="directory with <TICKER>_daily.csv raw bars")
 
+    p_tg = sub.add_parser("targets", help="build fit-period targets from live daily closes")
+    p_tg.add_argument("--tickers", nargs="+", default=["SPY", "AAPL"])
+    p_tg.add_argument("--period", default="10y", help="yfinance history period to fetch")
+    p_tg.add_argument("--out", default=str(REPO_ROOT / "storage" / "market" / "targets_fit.json"))
+
     p_combine = sub.add_parser("combine", help="merge per-start checkpoints into the final result")
     p_combine.add_argument("--inputs", nargs="+", required=True, help="per-start checkpoint JSON files")
     p_combine.add_argument("--out", required=True, help="combined calibration result JSON")
@@ -437,6 +478,8 @@ def cmd_market_calibrate(argv: list[str] | None = None) -> int:
         return cmd_fit(args)
     if args.mode == "validate":
         return cmd_validate(args)
+    if args.mode == "targets":
+        return cmd_targets(args)
     if args.mode == "combine":
         return cmd_combine(args)
     return fail(f"unknown mode {args.mode}")

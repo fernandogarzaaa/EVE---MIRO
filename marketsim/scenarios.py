@@ -28,12 +28,15 @@ def market_scenario(
     agent_mix: dict[str, float] | None = None,
     agent_kwargs: dict[str, dict[str, Any]] | None = None,
     interventions: list[dict[str, Any]] | None = None,
+    fundamental: dict[str, float] | None = None,
 ) -> Scenario:
     """Build a market Scenario.
 
     agent_kwargs maps archetype kind ("market_maker", "momentum", "noise",
     "fundamental") to constructor kwargs, letting calibrated parameters
     flow into the engine. Empty/absent means engine defaults.
+    fundamental is a ``marketsim.fundamental.FundamentalSpec`` dict; absent
+    keeps the fair value constant.
     """
     return Scenario(
         name=name,
@@ -46,6 +49,7 @@ def market_scenario(
             "initial_prices": initial_prices or {},
             "agent_mix": agent_mix or {},
             "agent_kwargs": agent_kwargs or {},
+            **({"fundamental": dict(fundamental)} if fundamental else {}),
         },
         interventions=[Intervention.model_validate(i) for i in (interventions or [])],
         random_seed=random_seed,

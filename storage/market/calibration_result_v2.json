@@ -1,0 +1,286 @@
+{
+  "prereg": "experiments/market/calibration_prereg_v2.json",
+  "targets": "storage/market/targets_fit.json",
+  "fit_ticker": "SPY",
+  "disclaimer": "CALIBRATION OUTPUT. Agent parameters fitted by simulated method of moments against historical statistics. Not a forecast of market prices. See docs/market-calibration.md for limits.",
+  "best": {
+    "params": {
+      "mm_spread_bps": 18.095667297523725,
+      "mm_skew_k": 0.6978371414553328,
+      "mm_size": 31.733313419770116,
+      "noise_trade_prob": 0.4616910072078511,
+      "noise_size": 61.069291407941954,
+      "momentum_lookback": 10.0,
+      "momentum_threshold": 0.003607905764942087,
+      "fund_tolerance": 0.02953996510562746,
+      "noise_frac": 0.9240809056587673,
+      "fund_vol_daily": 0.013763114809812802,
+      "fund_vol_persist": 0.9679908001307788,
+      "fund_volvol": 0.2438556804350722,
+      "mm_info_weight": 0.6830043922263008
+    },
+    "objective": 1.7987899033776873,
+    "n_evaluations": 1330,
+    "converged": false,
+    "moments": {
+      "log_return.mean": 4.7232156495624623e-05,
+      "log_return.std": 0.0091317643770014,
+      "log_return.skew": -0.03819568399744081,
+      "log_return.excess_kurtosis": 5.552273855174871,
+      "abs_return_autocorr.lag1": 0.26775818745318053,
+      "abs_return_autocorr.lag5": 0.24674135183269716,
+      "abs_return_autocorr.lag10": 0.2398891545365799,
+      "abs_return_autocorr.lag20": 0.042621902462720296,
+      "realized_vol_annualized.rv5.mean": 0.10947697676538878,
+      "realized_vol_annualized.rv5.std": 0.09496293293567708,
+      "realized_vol_annualized.rv20.mean": 0.11383436387901975,
+      "realized_vol_annualized.rv20.std": 0.07557925200663461,
+      "hill_tail_index.left_5pct": 2.0374385657887766,
+      "hill_tail_index.right_5pct": 2.6866169098716486
+    },
+    "percentile_grids": {
+      "realized_vol_annualized.rv5.percentiles": {
+        "p5": 0.020011866586162812,
+        "p25": 0.04307030503426895,
+        "p50": 0.07488949883031482,
+        "p75": 0.1399278793750705,
+        "p95": 0.31290883164986083
+      },
+      "realized_vol_annualized.rv20.percentiles": {
+        "p5": 0.03140923864121639,
+        "p25": 0.061580852278354525,
+        "p50": 0.08228019931920799,
+        "p75": 0.15648921425853188,
+        "p95": 0.2926694118917283
+      }
+    },
+    "errors": {
+      "log_return.std": -0.3149365715588868,
+      "log_return.excess_kurtosis": -0.5467225636542057,
+      "log_return.skew": 0.7800291247434424,
+      "abs_return_autocorr.lag1": -0.2954780771707184,
+      "abs_return_autocorr.lag5": -0.3303091049656938,
+      "abs_return_autocorr.lag10": -0.22295133008202234,
+      "abs_return_autocorr.lag20": -0.7797466497545974,
+      "realized_vol_annualized.rv5.mean": -0.33830095630937007,
+      "realized_vol_annualized.rv5.std": -0.3131558030204032,
+      "realized_vol_annualized.rv20.mean": -0.3512104973680105,
+      "realized_vol_annualized.rv20.std": -0.37242490392758304,
+      "realized_vol_annualized.rv5.percentile_mae": 0.2949860416091245,
+      "realized_vol_annualized.rv20.percentile_mae": 0.26019686919663393,
+      "hill_tail_index.left_5pct": -0.13272435763438445,
+      "hill_tail_index.right_5pct": 0.0007325487608885911,
+      "log_return.mean": -0.0463337921543328
+    }
+  },
+  "starts": [
+    {
+      "start_index": 0,
+      "params": {
+        "mm_spread_bps": 18.095667297523725,
+        "mm_skew_k": 0.6978371414553328,
+        "mm_size": 31.733313419770116,
+        "noise_trade_prob": 0.4616910072078511,
+        "noise_size": 61.069291407941954,
+        "momentum_lookback": 10.0,
+        "momentum_threshold": 0.003607905764942087,
+        "fund_tolerance": 0.02953996510562746,
+        "noise_frac": 0.9240809056587673,
+        "fund_vol_daily": 0.013763114809812802,
+        "fund_vol_persist": 0.9679908001307788,
+        "fund_volvol": 0.2438556804350722,
+        "mm_info_weight": 0.6830043922263008
+      },
+      "objective": 1.7987899033776873,
+      "n_evaluations": 1330,
+      "converged": false
+    },
+    {
+      "start_index": 1,
+      "params": {
+        "mm_spread_bps": 19.782031814049002,
+        "mm_skew_k": 1.815346449178026,
+        "mm_size": 40.427894061787214,
+        "noise_trade_prob": 0.20435256626530834,
+        "noise_size": 62.71969649058897,
+        "momentum_lookback": 5.0,
+        "momentum_threshold": 0.004159882488016753,
+        "fund_tolerance": 0.010444581944728335,
+        "noise_frac": 0.5818515507676032,
+        "fund_vol_daily": 0.005447138847193749,
+        "fund_vol_persist": 0.18063764160337578,
+        "fund_volvol": 0.10885583605475138,
+        "mm_info_weight": 0.18145937110366556
+      },
+      "objective": 4.273610252334203,
+      "n_evaluations": 1241,
+      "converged": true
+    },
+    {
+      "start_index": 2,
+      "params": {
+        "mm_spread_bps": 78.25442310110736,
+        "mm_skew_k": 5.756368566186359,
+        "mm_size": 168.85497234517234,
+        "noise_trade_prob": 0.8480186334786449,
+        "noise_size": 218.52646164847334,
+        "momentum_lookback": 19.0,
+        "momentum_threshold": 0.017108081923421732,
+        "fund_tolerance": 0.029876004736096785,
+        "noise_frac": 0.8249047399799466,
+        "fund_vol_daily": 0.01577147735782561,
+        "fund_vol_persist": 0.8004705080898997,
+        "fund_volvol": 0.5148661262522962,
+        "mm_info_weight": 0.7938246468049397
+      },
+      "objective": 2.819407499963717,
+      "n_evaluations": 1500,
+      "converged": false
+    }
+  ],
+  "degeneracy": {
+    "n_starts": 3,
+    "best_index": 0,
+    "best_value": 1.7987899033776873,
+    "objective_rel_range": 1.3758251279426288,
+    "param_unit_spread": 2.0835608117525455,
+    "per_param_unit_range": {
+      "mm_spread_bps": 2.8816668137965427,
+      "mm_skew_k": 2.8949039094008673,
+      "mm_size": 3.499966774571366,
+      "noise_trade_prob": 4.236850223344915,
+      "noise_size": 2.4827778848860875,
+      "momentum_lookback": 4.442651256490317,
+      "momentum_threshold": 3.4108195113245263,
+      "fund_tolerance": 1.8700310078247266,
+      "noise_frac": 4.298523323311793,
+      "fund_vol_daily": 1.6086923940516014,
+      "fund_vol_persist": 5.08495741952159,
+      "fund_volvol": 3.3063952108864836,
+      "mm_info_weight": 2.85462680903951
+    },
+    "degenerate": false,
+    "degenerate_pairs": [],
+    "note": "No degeneracy detected at the 10% objective-agreement threshold."
+  },
+  "fit_target_moments": {
+    "log_return.std": 0.013329808595652321,
+    "log_return.excess_kurtosis": 12.249173265574104,
+    "log_return.skew": -0.8182248087408832,
+    "abs_return_autocorr.lag1": 0.38005657280030897,
+    "abs_return_autocorr.lag5": 0.36844065472930965,
+    "abs_return_autocorr.lag10": 0.3087183130522593,
+    "abs_return_autocorr.lag20": 0.1935130721745285,
+    "realized_vol_annualized.rv5.mean": 0.16544829225501123,
+    "realized_vol_annualized.rv5.std": 0.13825978781400117,
+    "realized_vol_annualized.rv20.mean": 0.17545654394409893,
+    "realized_vol_annualized.rv20.std": 0.12043061058291801,
+    "realized_vol_annualized.rv5.percentile_mae": {
+      "p5": 0.047574958891275096,
+      "p25": 0.0857944426853424,
+      "p50": 0.13422737799798165,
+      "p75": 0.20424196426156063,
+      "p95": 0.3661707373153049
+    },
+    "realized_vol_annualized.rv20.percentile_mae": {
+      "p5": 0.07279820020509833,
+      "p25": 0.10729628086119075,
+      "p50": 0.1465783391761485,
+      "p75": 0.206747302474939,
+      "p95": 0.3106272871806594
+    },
+    "hill_tail_index.left_5pct": 2.3492399258802865,
+    "hill_tail_index.right_5pct": 2.684650272641006,
+    "log_return.mean": 0.0005105700780389527
+  },
+  "moment_specs": [
+    {
+      "key": "log_return.std",
+      "scale": "abs_target",
+      "weight": 1.0
+    },
+    {
+      "key": "log_return.excess_kurtosis",
+      "scale": "max(abs_target, 1.0)",
+      "weight": 1.0
+    },
+    {
+      "key": "log_return.skew",
+      "scale": "1.0",
+      "weight": 0.5
+    },
+    {
+      "key": "abs_return_autocorr.lag1",
+      "scale": "max(abs_target, 0.05)",
+      "weight": 1.0
+    },
+    {
+      "key": "abs_return_autocorr.lag5",
+      "scale": "max(abs_target, 0.05)",
+      "weight": 1.0
+    },
+    {
+      "key": "abs_return_autocorr.lag10",
+      "scale": "max(abs_target, 0.05)",
+      "weight": 0.7
+    },
+    {
+      "key": "abs_return_autocorr.lag20",
+      "scale": "max(abs_target, 0.05)",
+      "weight": 0.5
+    },
+    {
+      "key": "realized_vol_annualized.rv5.mean",
+      "scale": "abs_target",
+      "weight": 1.0
+    },
+    {
+      "key": "realized_vol_annualized.rv5.std",
+      "scale": "abs_target",
+      "weight": 1.0
+    },
+    {
+      "key": "realized_vol_annualized.rv20.mean",
+      "scale": "abs_target",
+      "weight": 1.0
+    },
+    {
+      "key": "realized_vol_annualized.rv20.std",
+      "scale": "abs_target",
+      "weight": 1.0
+    },
+    {
+      "key": "realized_vol_annualized.rv5.percentile_mae",
+      "scale": "abs_target_mean",
+      "weight": 0.5
+    },
+    {
+      "key": "realized_vol_annualized.rv20.percentile_mae",
+      "scale": "abs_target_mean",
+      "weight": 0.5
+    },
+    {
+      "key": "hill_tail_index.left_5pct",
+      "scale": "abs_target",
+      "weight": 0.5
+    },
+    {
+      "key": "hill_tail_index.right_5pct",
+      "scale": "abs_target",
+      "weight": 0.5
+    },
+    {
+      "key": "log_return.mean",
+      "scale": "0.01",
+      "weight": 0.25
+    }
+  ],
+  "drawdown_diagnostic": {
+    "simulated_252d_max_drawdown": -0.07191564255232219,
+    "target_252d_mean": -0.19238271340579377,
+    "target_252d_p5": -0.3410474689324394,
+    "target_252d_p95": -0.05417151230325934,
+    "note": "Diagnostic only: drawdown was not in the optimized moment set."
+  },
+  "model_version": 2
+}

@@ -77,11 +77,20 @@ class MarketMaker(TraderAgent):
         spread_bps: float = 20.0,
         skew_k: float = 2.0,
         inventory_limit: float = 5000.0,
+        info_weight: float = 0.0,
     ) -> None:
         super().__init__(agent_id, symbol, size=size, seed=seed)
+        if not (0.0 <= info_weight <= 1.0):
+            raise ValueError(f"info_weight must be in [0, 1], got {info_weight}")
         self.spread_bps = spread_bps
         self.skew_k = skew_k
         self.inventory_limit = inventory_limit
+        # How far the quote center moves from the last mid toward fair
+        # value. 0 quotes around the mid only (version 1 behavior): the
+        # price then reaches new information only as fast as fundamental
+        # traders can push it through the ladder. 1 re-centers on public
+        # information at once, as a real market maker does on news.
+        self.info_weight = info_weight
 
     def decide(self, view: MarketView) -> list[Order]:
         if view.mid is None or view.mid <= 0:
@@ -92,15 +101,18 @@ class MarketMaker(TraderAgent):
         size_mult = max(1.0 - 0.7 * shock, 0.1)
         spread_mult = 1.0 + 2.0 * shock
         size = self.size * size_mult
-        half = view.mid * (self.spread_bps * spread_mult / 1e4) / 2.0
-        skew = self.skew_k * (self.inventory / max(self.inventory_limit, 1.0)) * view.mid * 0.001
+        center = view.mid
+        if self.info_weight > 0.0 and view.fair_value > 0:
+            center = view.mid + self.info_weight * (view.fair_value - view.mid)
+        half = center * (self.spread_bps * spread_mult / 1e4) / 2.0
+        skew = self.skew_k * (self.inventory / max(self.inventory_limit, 1.0)) * center * 0.001
         orders: list[Order] = []
         if self.inventory < self.inventory_limit:
             for size_m, spread_m in self.LADDER:
                 orders.append(
                     self._new_order(
                         Side.BID, size * size_m,
-                        round(view.mid - half * spread_m - skew, 4),
+                        round(center - half * spread_m - skew, 4),
                     )
                 )
         if self.inventory > -self.inventory_limit:
@@ -108,7 +120,7 @@ class MarketMaker(TraderAgent):
                 orders.append(
                     self._new_order(
                         Side.ASK, size * size_m,
-                        round(view.mid + half * spread_m - skew, 4),
+                        round(center + half * spread_m - skew, 4),
                     )
                 )
         return orders

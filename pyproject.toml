@@ -1,6 +1,6 @@
 [project]
 name = "eve-miro"
-version = "1.1.1"
+version = "1.2.0"
 description = "EVE-MIRO — Reality-Grounded Experiential Simulation"
 readme = "README.md"
 license = { text = "MIT" }
@@ -47,6 +47,10 @@ engines = [
   "pydantic>=2.0.0",
   "httpx>=0.27.0",
 ]
+# MCP server (eve-miro-mcp) for the Claude Code plugin. 1.x and 2.x both work.
+plugin = [
+  "mcp>=1.6",
+]
 all = [
   "eve-miro[dev]",
   "eve-miro[engines]",
@@ -54,6 +58,7 @@ all = [
 
 [project.scripts]
 eve-miro = "eve_miro.cli.main:main"
+eve-miro-mcp = "eve_miro.mcp_server:main"
 
 [build-system]
 requires = ["setuptools>=69", "wheel"]

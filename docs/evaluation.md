@@ -22,7 +22,22 @@ Implemented metrics (not comments), in `core/evaluation/metrics.py`:
 
 If a domain has no observations, reliability reports **do not trust this domain**.
 
-Calibration is not yet established for v1. Outputs are scenario projections.
+## Probabilistic verification and trust
+
+Point metrics compare one path with one path. Whether a simulator can be
+trusted is a different question, answered in
+`core/evaluation/scoring.py` and `core/evaluation/verification.py`:
+
+- an ensemble is scored with the CRPS against the observed value;
+- skill is measured against the better of two naive references;
+- the 80% interval's coverage checks calibration;
+- a Diebold-Mariano test, clustered by forecast date, says whether a
+  difference is real.
+
+`core/reality/skill_trust.py` turns that into USE, CAUTION or
+DO_NOT_USE per target. Results by domain: `docs/domains.md`. The trust
+board (`GET /verification/board`, `eve-miro verify board`) lists every
+verified domain and, separately, what is simulated without verification.
 
 ## Source confidence (never an LLM)
 

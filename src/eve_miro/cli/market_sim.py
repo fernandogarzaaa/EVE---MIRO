@@ -76,9 +76,20 @@ def fail(msg: str) -> int:
     return 1
 
 
-def summary_path() -> Path:
-    from eve_miro.paths import REPO_ROOT
+SUMMARY_ENV = "EVE_MIRO_MARKET_SUMMARY"
 
+
+def summary_path() -> Path:
+    """Where the dashboard's latest market run lives.
+
+    ``EVE_MIRO_MARKET_SUMMARY`` overrides it; the test suite points it at
+    a temp directory so a test run never rewrites the committed file.
+    """
+    import os
+
+    override = (os.environ.get(SUMMARY_ENV) or "").strip()
+    if override:
+        return Path(override)
     return REPO_ROOT / "storage" / "market" / "latest_market_run.json"
 
 
@@ -190,6 +201,9 @@ async def _run_scenario(
     agent_kwargs: dict[str, dict[str, Any]] | None = None,
     agent_mix: dict[str, float] | None = None,
     experiment_id: str = "market-sim-cli",
+    random_seed: int | None = None,
+    population: int | None = None,
+    fundamental: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Run one market scenario and return the dashboard summary dict.
 
@@ -197,6 +211,14 @@ async def _run_scenario(
     used by the live accumulation job. agent_kwargs/agent_mix carry the
     Phase 5 calibrated archetype parameters into the engine; absent means
     engine defaults. experiment_id namespaces the ledger records.
+    random_seed overrides the scenario YAML seed: the weekly job passes
+    one derived from the ISO week so each week's run is an independent
+    draw instead of replaying the same seeded path every week.
+    population overrides the scenario YAML population: the weekly job
+    passes the calibrated population so the run stays at the operating
+    point the parameters were fitted at. fundamental is a
+    ``FundamentalSpec`` dict (model version 2, grounded by the caller);
+    absent keeps the fair value constant.
     """
     from marketsim.engine import MarketSimEngine
     from marketsim.scenarios import market_scenario
@@ -262,9 +284,9 @@ async def _run_scenario(
         price_scale[new] = live_price / yaml_price if yaml_price > 0 else 1.0
 
     conditions = doc.get("conditions", {}) or {}
-    base_seed = int(doc.get("random_seed", 202411))
+    base_seed = int(random_seed if random_seed is not None else doc.get("random_seed", 202411))
     seeds = [base_seed, base_seed + DEFAULT_SEEDS_OFFSET]
-    population = int((doc.get("agents", {}) or {}).get("population", 60))
+    population = int(population if population is not None else (doc.get("agents", {}) or {}).get("population", 60))
     interventions = _scale_interventions(doc, symbol_map, price_scale)
 
     predicted: dict[str, list[list[float]]] = {s: [] for s in symbols}
@@ -280,6 +302,7 @@ async def _run_scenario(
             agent_mix=agent_mix if agent_mix is not None else dict(conditions.get("agent_mix") or {}),
             agent_kwargs=agent_kwargs,
             interventions=interventions,
+            fundamental=fundamental,
         )
         engine = MarketSimEngine(scenario=sc)
         sim = await engine.initialize(world, Population(synthetic_n=population))

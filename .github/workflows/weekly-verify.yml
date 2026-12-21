@@ -1,0 +1,78 @@
+name: weekly-verify
+# Weekly reality check, run where anyone can see and reproduce it:
+#   1. score the market forecast made 20 trading days ago (trust ledger),
+#   2. re-verify each simulated domain against observed outcomes,
+#   3. rebuild the trust board,
+#   4. open a data-only pull request with the changed files.
+# Needs no secrets. FRED_API_KEY is optional (macro context in the ledger).
+# A week that is already in the ledger is skipped, so this is safe to run
+# alongside any other scheduled copy of the job.
+
+on:
+  schedule:
+    - cron: "17 1 * * 1" # Mondays 01:17 UTC, after the US Friday close is final
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-verify
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e .
+      - name: Cache public observations
+        uses: actions/cache@v5
+        with:
+          path: |
+            data/verification_cache
+            data/market_cache
+          key: verification-data-${{ github.run_id }}
+          restore-keys: verification-data-
+      - name: Market ledger (forecast made 20 trading days ago)
+        run: eve-miro market-accumulate
+      - name: Verify seismic
+        run: eve-miro verify seismic
+      - name: Verify epidemic
+        run: eve-miro verify epidemic
+      - name: Verify weather
+        # Open-Meteo's free tier has a daily request quota; a first run
+        # fills the cache over more than one day.
+        continue-on-error: true
+        run: eve-miro verify weather
+      - name: Trust board
+        run: eve-miro verify board
+      - name: Open data pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- storage; then
+            echo "no data changes"
+            exit 0
+          fi
+          week="$(date -u +%G-W%V)"
+          branch="data/verification-${week}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add storage
+          git commit -m "Weekly verification ${week} (data only)"
+          git push --force-with-lease origin "$branch"
+          gh pr create --title "Weekly verification ${week} (data only)" \
+            --body "Automated weekly run: market trust ledger, domain verification and trust board. Data files under storage/ only." \
+            --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            || echo "pull request already open for $branch"

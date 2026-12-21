@@ -14,7 +14,7 @@ from eve_miro.config import FIXTURES_DIR
 from eve_miro.http_proxy import sanitized_proxy_env
 
 _TRUTHY = {"1", "true", "True", "yes"}
-_USER_AGENT = "eve-miro/1.1 (public-data adapters; research)"
+_USER_AGENT = "eve-miro/1.2 (public-data adapters; research)"
 
 # A context-local override lets a single API request choose fixtures or live
 # providers without mutating os.environ for concurrent requests.

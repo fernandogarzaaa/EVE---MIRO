@@ -1,0 +1,53 @@
+{
+  "calibration": "calibration_result_v2.json",
+  "response": [
+    [
+      0.25,
+      0.002983004673250149
+    ],
+    [
+      0.5,
+      0.005442468785850089
+    ],
+    [
+      0.75,
+      0.00801166287106342
+    ],
+    [
+      1.0,
+      0.01060767276609474
+    ],
+    [
+      1.5,
+      0.01581045283113365
+    ],
+    [
+      2.0,
+      0.02102704216190356
+    ],
+    [
+      3.0,
+      0.03147509447733771
+    ],
+    [
+      4.5,
+      0.0471544168207011
+    ],
+    [
+      6.5,
+      0.0680629779647335
+    ],
+    [
+      9.0,
+      0.09419782359387932
+    ]
+  ],
+  "columns": [
+    "fundamental vol_scale",
+    "simulated daily log-return std"
+  ],
+  "seeds": 24,
+  "days": 40,
+  "generated_at": "2026-12-21T02:14:12.684874+00:00",
+  "note": "Measured, not assumed: order flow adds noise on top of the fundamental, so total volatility is not proportional to vol_scale. Grounding inverts this curve."
+}

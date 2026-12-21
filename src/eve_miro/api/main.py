@@ -542,9 +542,9 @@ async def market_latest():
     404 when no run has been recorded yet. The file is written by the CLI;
     the API never fabricates market output.
     """
-    from eve_miro.paths import REPO_ROOT
+    from eve_miro.cli.market_sim import summary_path
 
-    path = REPO_ROOT / "storage" / "market" / "latest_market_run.json"
+    path = summary_path()
     if not path.is_file():
         raise HTTPException(
             404, "no market-sim run recorded yet (run: eve-miro market-sim)"
@@ -597,3 +597,47 @@ def run() -> None:
     import uvicorn
 
     uvicorn.run("eve_miro.api.main:app", host=os.environ.get("API_HOST", "127.0.0.1"), port=int(os.environ.get("API_PORT", "8000")))
+
+
+@app.get("/verification/board")
+def verification_board():
+    """Trust board: every verified domain's label, and the unverified ones.
+
+    Read from storage/verification/board.json when a verification run has
+    written it; otherwise assembled from whatever result files exist. The
+    API never invents a label: a domain with no result file is absent
+    from the verified list.
+    """
+    from eve_miro.domains.registry import VERIFICATION_DIR, build_board
+
+    path = VERIFICATION_DIR / "board.json"
+    if path.is_file():
+        return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
+    return JSONResponse(build_board())
+
+
+class SimulateBody(BaseModel):
+    domain: str
+    series: str | None = Field(default=None, max_length=64)
+    mainshock_magnitude: float | None = Field(default=None, ge=3.0, le=9.5)
+    market_scenario: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9_]+$")
+    days: float | None = Field(default=None, gt=0, le=30)
+
+
+@app.post("/simulate")
+def simulate_domain(body: SimulateBody):
+    """A simulated range for one domain right now, with its trust label.
+
+    Pulls live public observations (fail closed), so it needs network
+    access. 400 for an unknown domain, series or scenario; 503 when a
+    provider or a prerequisite file is unavailable.
+    """
+    from eve_miro.mcp_server import run_simulate
+
+    doc = run_simulate(
+        body.domain, body.series, body.mainshock_magnitude, body.market_scenario, body.days
+    )
+    if "error" in doc:
+        bad_input = doc["error"].startswith(("unknown domain", "ValueError"))
+        raise HTTPException(400 if bad_input else 503, doc["error"])
+    return JSONResponse(doc)

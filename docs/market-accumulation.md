@@ -1,76 +1,86 @@
 # Market trust accumulation
 
-`eve-miro market-accumulate` is the weekly job that keeps the market
-scenario trust ledger honest. Every run grounds all three market
-scenarios in the latest live market state, simulates them with the
-Phase 5 calibrated archetype parameters, aligns each simulated path
-against the most recent realized window, and appends one record per
-scenario per ISO week to the trust ledger. The per-class trust summary
-is recomputed from the full ledger file on every run.
+`eve-miro market-accumulate` is the weekly job that adds live evidence
+about the market simulator. Each run makes the baseline forecast that
+would have been made 20 trading days ago, using bars up to that date
+only, and scores it against the window that has since been observed and
+against naive references. One record per ISO week is appended to the
+trust ledger.
+
+The design and its reasons are in `docs/market-skill.md`. This page is
+the operating manual.
 
 ## What one run does
 
-1. **Ground.** Fetches live daily bars for SPY, AAPL, QQQ, and IWM
-   via yfinance
-   (fail closed when unavailable), the latest VIX close for context
-   (soft-fail), a FRED macro snapshot when `FRED_API_KEY` is set (soft
-   skip otherwise), and a GDELT market-news article count (soft skip on
-   failure). A trailing bar dated today (UTC) is dropped so the realized
-   window always ends on the latest complete bar.
-2. **Simulate.** Runs every scenario in the `experiments/market/`
-   registry (currently seven: the three original shock scenarios plus
-   the four historical shock templates documented in
-   `docs/market-sim-guide.md`) through the marketsim engine over a
-   480-hour horizon (20 trading days), using the calibrated parameters
-   from `storage/market/calibration_result.json` (Phase 5 best fit).
-   Scenarios are discovered from the registry, never from a hardcoded
-   list, so a new YAML file is picked up automatically.
-3. **Align.** Each simulated daily path is aligned against the trailing
-   20 trading days with the Phase 3 alignment module: two-sample KS on
-   log returns, rolling realized-vol path MAE, and max-drawdown depth
-   error, aggregated to a score in [0, 1].
-4. **Ledger.** Appends one JSON record per scenario to
-   `storage/market/trust_ledger.jsonl`, keyed by ISO week
-   (e.g. `2026-W40`). Recomputes `storage/market/trust_summary.json`
-   from the whole ledger file (never from memory) and refreshes
-   `storage/market/latest_market_run.json` so the dashboard Market tab
-   shows the newest run with the ledger-wide trust table.
+1. **Fetch.** Five years of live daily bars for SPY, AAPL, QQQ and IWM
+   via yfinance (fail closed when unavailable), the latest VIX close
+   (soft-fail), a FRED macro snapshot (soft skip) and a GDELT
+   market-news article count (soft skip). A bar dated today (UTC) is
+   dropped: it may be an incomplete session.
+2. **Forecast from the past.** The origin is the close 20 trading days
+   before the latest complete bar. The version 2 simulator
+   (`storage/market/calibration_result_v2.json`) is grounded in the
+   volatility observed up to the origin
+   (`storage/market/grounding_result.json`) and issues 50 paths per
+   ticker. So do the references: climatology, a random walk at trailing
+   volatility, and a random walk at the grounded volatility.
+3. **Score.** Realized volatility, max drawdown and terminal return of
+   the realized window are scored with the CRPS for every forecaster;
+   the 80% interval and the PIT are recorded.
+4. **Ledger.** One schema 2 JSON record is appended to
+   `storage/market/trust_ledger.jsonl`. `trust_summary.json` is
+   recomputed from the whole ledger file and the two backtest files,
+   never from memory.
+5. **Dashboard.** The baseline scenario is run once through the full
+   engine, grounded the same way, and written to
+   `latest_market_run.json` with the trust table. That picture is for
+   the eye; trust comes from the scored ensembles.
 
-Idempotency: a week with all scenario records already present
-exits 0 with a skip message. A partially recorded week only runs the
-missing scenarios. To re-run a week manually, pass `--week` with an
-unrecorded label such as `2026-W40b`.
+Idempotency: a week that already has a schema 2 record exits 0 with a
+skip message. To re-run a week by hand, pass `--week` with an unused
+label such as `2026-W40b`.
 
-Each historical shock template has its own scenario class
-(`earn_gap_down`, `earn_gap_snapback`, `sector_flash`, `macro_slide`),
-so trust accumulates separately per template. The templates are
-stress-test shapes, not replays: a rising trust score means the
-template's structure keeps matching realized windows, never that the
-source event will repeat.
+Shock scenarios are not run here. See `eve-miro market-backtest shocks`.
 
-## Ledger schema
+## Ledger schema 2
 
-One JSON object per line in `trust_ledger.jsonl`:
+One JSON object per line:
 
-- `week`: ISO week label, e.g. `2026-W40`
-- `run_at`: UTC timestamp of the run
-- `scenario`: scenario id, e.g. `sell_shock_001`
-- `scenario_class`: `sell_shock`, `volatility_spike`, or `rate_shock`
-- `tickers`: `["SPY", "AAPL", "QQQ", "IWM"]`
-- `hours`: simulated horizon (480)
-- `n_bars`: realized bars aligned (20)
-- `vix`: latest VIX close, or null when the fetch failed
-- `macro`: FRED snapshot (`{series_id: {date, value}}`), or null
-- `news`: `{"n_articles": N, "query": ...}`, or null
-- `jev_relevance`: Jev's 0..1 relevance score for this record's
-  scenario class this week, or null when Jev scoring was disabled or
-  unavailable. Weak signal only, never ingested by trust.
-- `alignment`: `aggregate_score`, per-symbol metrics
-  (`symbol_score`, `ks_statistic`, `vol_path_mae`, `drawdown_error`,
-  `n_points`), `skipped_symbols`, and `jev_judge_score` (Jev's 0..1
-  answer to "does the simulated path capture the realized stress
-  character", or null; weak signal only)
+- `schema`: 2
+- `week`, `run_at`, `seed` (derived from the ISO week)
+- `scenario`: `baseline_001`; `scenario_class`: `baseline`;
+  `model`: `sim_v2_grounded`
+- `tickers`, `calibration` (file name), `grounding` (rule in force)
+- `vix`, `macro`, `news`: context, or null when the fetch failed
+- `jev_relevance`, `jev_judge_score`: weak-signal annotations, or null
+- `forecast`: `origin`, `window_end`, `horizon`, `members`, and per
+  ticker, per model, per target: `crps`, `covered`, `pit`, `observed`,
+  `ens_lo`, `ens_median`, `ens_hi`
 - `data_source`: always `"live"` (fail closed: no bars, no record)
+
+Records without `schema` are schema 1 (2026-W41 to 2026-W52). They came
+from the version 1 engine with the mid-fallback bug, a fixed seed and
+an uncalibrated population, and compared shock scenarios with calm
+weeks. They are kept for the audit trail and excluded from trust;
+`trust_summary.json` counts them under `legacy`.
+
+## Trust summary
+
+`trust_summary.json` has:
+
+- `classes`: one row per scenario class for the dashboard
+  (`recommendation`, `score`, `basis`, `describe`).
+- `baseline`: the live ledger's own decision, the holdout backtest's
+  decision, and which of the two decides. The holdout backtest decides
+  until the ledger holds 20 origin dates; after that the ledger does.
+  Weekly windows overlap by 15 days, so the significance test uses a
+  Newey-West variance with three lags.
+- Shock classes take their verdict from
+  `storage/market/shock_backtest.json`. A template that describes its
+  events is CAUTION at most; no evidence, worse than no shock, or too
+  few events is DO_NOT_USE.
+
+The decision rule is in `src/eve_miro/core/reality/skill_trust.py`.
 
 ## Jev weak-signal scoring
 
@@ -78,16 +88,15 @@ When `JEV_ENABLED=1`, the run asks the TypeSafe Jev decision API two
 kinds of typed score questions (module
 `src/eve_miro/core/reality/jev_scoring.py`):
 
-1. **Relevance.** After grounding, one score question per scenario
+1. **Relevance.** After the fetch, one score question per scenario
    class: how relevant is it to stress-test this class this week, given
    the market snapshot (VIX, trailing vol, drawdown, trend per ticker)?
    The answers drive weighting and attention in the report, never
-   prediction. Stored per record as `jev_relevance` and on
+   prediction. Stored on the record and on
    `latest_market_run.json` as the `jev_relevance` map.
-2. **Judge.** After alignment, one score question per scenario: does
-   the simulated path capture the character of the realized stress
-   (shape, depth, recovery)? Stored as
-   `alignment.jev_judge_score`.
+2. **Judge.** After scoring, one question for the baseline forecast:
+   do the simulated ranges capture the character of the realized
+   window? Stored as `jev_judge_score`.
 
 Standing rules, carried over from Signal Lab: Jev is a scalable weak
 signal, NOT gold. The empirical per-class trust computation never
@@ -98,17 +107,7 @@ scoring with a logged note, never fail the run. Jev scoring is opt-in:
 manual runs default off, the weekly cron enables it with
 `JEV_ENABLED=1`.
 
-## Trust thresholds
-
-Per-class trust comes from `scenario_trust_from_ledger` over the full
-ledger: `score = 0.6 * (drawdown within 2% fraction) + 0.4 * (1 - mean
-KS statistic)`. Recommendations use the existing thresholds:
-below 0.40 is DO_NOT_USE, below 0.70 is CAUTION, otherwise USE.
-With few alignments every class reads DO_NOT_USE; that is the honest
-starting point, and scores move only as independent weekly alignments
-accumulate.
-
-## Running manually
+## Running
 
 From the repo root with the package installed:
 
@@ -116,11 +115,15 @@ From the repo root with the package installed:
 eve-miro market-accumulate
 ```
 
-Environment: no live flags are needed (the job fetches live data
-directly and fails closed without it). Optional: `FRED_API_KEY` for the
-macro snapshot, or `FRED_MACRO_JSON` pointing at pre-fetched
-observations (see Macro context below). The job writes under
-`storage/market/` in the repo.
+No live flags are needed (the job fetches live data directly and fails
+closed without it). It needs the committed calibration, response curve
+and grounding files under `storage/market/`.
+
+The scheduled run is `.github/workflows/weekly-verify.yml` (Mondays
+01:17 UTC, or on demand). It also re-verifies the other domains,
+rebuilds the trust board and opens a data-only pull request. It needs no
+secrets; `FRED_API_KEY` is optional. Because a recorded week is skipped,
+it can run alongside any other scheduled copy of the job.
 
 ## Macro context
 
@@ -171,30 +174,11 @@ EOF
 FRED_MACRO_JSON=/tmp/fred_macro.json eve-miro market-accumulate
 ```
 
-## Scheduler
-
-Run weekly on Monday mornings Asia/Manila from the repo root:
-
-```sh
-cd /path/to/EVE---MIRO && eve-miro market-accumulate
-```
-
-with `FRED_API_KEY` exported when available, or `FRED_MACRO_JSON`
-pointing at a pre-fetched file (see Macro context above). The job is idempotent per
-ISO week, so overlapping or retried runs cannot duplicate records.
-The scheduled weekly run sets `JEV_ENABLED=1` to turn on Jev
-weak-signal scoring (see above); manual runs leave it off unless the
-operator opts in.
-
 ## Honest limits
 
-- Trust measures scenario-class calibration against observed windows,
-  not predictive power. A high score means the scenario behaved like
-  past realizations, never that the simulator predicts prices.
-- The realized window is one draw; exogenous news is unmodeled.
-- Calibrated parameters carry the Phase 5 degeneracy caveat: several
-  distinct parameter vectors fit the historical moments about equally
-  well.
-- The simulator under-produces fat tails and deep drawdowns relative to
-  history (documented in `docs/market-calibration.md`); trust scores
-  reflect that gap rather than hiding it.
+- The label says whether the simulator's ranges were calibrated and
+  beat a naive reference on past windows. It is not a price forecast.
+- One new origin date a week, and consecutive windows overlap, so live
+  evidence accumulates slowly: about five months to reach 20 dates.
+- Exogenous news is not modeled.
+- Calibrated on SPY 2019 to 2023; see `docs/market-calibration.md`.

@@ -133,6 +133,9 @@
     <h2>Reliability</h2>
     <p class="muted">Per-source freshness, completeness, availability, and simulation calibration. Stale or empty sources are untrusted.</p>
     <div id="rel-body"></div>
+    <h3 style="margin-top:20px;">Trust board</h3>
+    <p class="muted">What each simulator has earned against observed outcomes and a naive guess. USE: beats the guess and is calibrated. CAUTION: no better than the guess. DO NOT USE: worse, miscalibrated, or not enough evidence.</p>
+    <div id="board-body" aria-live="polite"></div>
   </section>
 </main>
 <script>
@@ -411,6 +414,37 @@ async function refresh(){
   document.getElementById("session-status").textContent =
     (wid?`world ${wid}`:"no world")+" · "+(sid?`sim ${sid}`:"no sim");
   await refreshMarket();
+  await refreshBoard();
+}
+
+function signed(v){ return (typeof v==="number") ? (v>=0?"+":"")+v.toFixed(3) : "n/a"; }
+
+async function refreshBoard(){
+  const el = document.getElementById("board-body");
+  if(!el) return;
+  const b = await j("/verification/board").catch(()=>null);
+  if(!b){ el.innerHTML = `<p class="muted">Trust board unavailable.</p>`; return; }
+  const rows = (b.verified||[]).map(e => Object.keys(e.targets||{}).map(name => {
+    const t = e.targets[name];
+    return `<tr><td><code>${esc(e.domain)}</code></td><td>${esc(name)}</td>
+      <td>${trustBadge(t.recommendation)}</td><td>${signed(t.skill_vs_best_reference)}</td>
+      <td class="muted">${esc(t.best_reference)}</td><td>${esc(fmt(t.coverage80))}</td><td>${esc(t.n_dates)}</td></tr>`;
+  }).join("")).join("");
+  const labels = (b.verified||[]).map(e =>
+    `<li><code>${esc(e.domain)}</code> ${trustBadge(e.recommendation)} <span class="muted">${esc(e.reason)}</span></li>`).join("");
+  const stress = (b.market_stress_templates||[]).map(s =>
+    `<tr><td><code>${esc(s.scenario_class)}</code></td><td>${esc(s.n_events)}</td>
+      <td>${esc(s.verdict)}</td><td>${signed(s.drawdown_skill_vs_no_shock)}</td></tr>`).join("");
+  const un = (b.unverified||[]).map(u =>
+    `<li><code>${esc(u.domain)}</code> <span class="badge bad">NOT VERIFIED</span> <span class="muted">${esc(u.why_unverified)}</span></li>`).join("");
+  el.innerHTML = `
+    ${rows ? `<table><thead><tr><th>domain</th><th>target</th><th>label</th><th>skill vs best reference</th><th>reference</th><th>80% coverage</th><th>dates</th></tr></thead><tbody>${rows}</tbody></table>
+      <ul>${labels}</ul>` : `<p class="muted">No domain verified yet. Run <code>eve-miro verify all</code>.</p>`}
+    ${stress ? `<h3 style="margin-top:16px;">Market stress templates</h3>
+      <p class="muted">Checked only on past windows where such an event happened. Says nothing about how likely the event is.</p>
+      <table><thead><tr><th>class</th><th>events</th><th>verdict</th><th>drawdown skill vs no-shock simulator</th></tr></thead><tbody>${stress}</tbody></table>` : ""}
+    <h3 style="margin-top:16px;">Simulated but not verified</h3><ul>${un}</ul>
+    <p class="muted">${esc(b.disclaimer)}</p>`;
 }
 
 function trustBadge(rec){
