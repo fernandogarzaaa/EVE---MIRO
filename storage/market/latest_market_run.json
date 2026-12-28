@@ -2,13 +2,13 @@
   "scenario": "baseline_001",
   "hours": 480,
   "seeds": [
-    202652,
-    202653
+    202653,
+    202654
   ],
   "symbols": [
     "AAPL"
   ],
-  "cutoff": "2026-11-19T05:00:00+00:00",
+  "cutoff": "2026-11-25T05:00:00+00:00",
   "t1_bars_per_symbol": 20,
   "alignment": {
     "scenario_id": "baseline_001",
@@ -18,41 +18,37 @@
       "AAPL": {
         "symbol": "AAPL",
         "n_points": 20,
-        "ks_statistic": 0.157895,
-        "ks_pvalue": 0.956292,
-        "return_mae": 0.016949,
-        "vol_path_mae": 0.092402,
-        "sim_drawdown": -0.075427,
+        "ks_statistic": 0.263158,
+        "ks_pvalue": 0.462168,
+        "return_mae": 0.043021,
+        "vol_path_mae": 0.553747,
+        "sim_drawdown": -0.19264,
         "obs_drawdown": -0.089167,
-        "drawdown_error": 0.01374,
-        "symbol_score": 0.694933,
+        "drawdown_error": 0.103473,
+        "symbol_score": 0.245614,
         "sim_daily": [
-          351.994,
-          355.2914,
-          353.539,
-          348.977,
-          348.2641,
-          350.8919,
-          364.5271,
-          367.8317,
-          363.5572,
-          353.4669,
-          350.0253,
-          351.5997,
-          355.3411,
-          363.6465,
-          361.7001,
-          355.3625,
-          352.1872,
-          349.0145,
-          340.0873,
-          343.0452
+          362.8615,
+          360.0717,
+          354.5439,
+          350.017,
+          366.1829,
+          361.5528,
+          376.9331,
+          348.2772,
+          335.4898,
+          341.6185,
+          344.5449,
+          354.4874,
+          366.8619,
+          343.949,
+          310.3761,
+          346.845,
+          345.7314,
+          345.1773,
+          306.3179,
+          304.3207
         ],
         "obs_daily": [
-          342.56,
-          349.08,
-          354.07,
-          355.58,
           358.54,
           354.0,
           351.19,
@@ -68,12 +64,16 @@
           327.68,
           326.57,
           328.73,
-          337.76
+          337.76,
+          342.01,
+          341.54,
+          342.43,
+          345.67
         ]
       }
     },
     "skipped_symbols": [],
-    "aggregate_score": 0.694933,
+    "aggregate_score": 0.245614,
     "notes": "1 aligned, 0 skipped (none); scores measure calibration against one realized path, not predictive power."
   },
   "trust": {
@@ -82,9 +82,9 @@
       "recommendation": "DO_NOT_USE",
       "score": 0.007477068314501789,
       "score_meaning": "CRPS skill on max drawdown vs the best naive reference (0 = tie)",
-      "n_alignments": 1,
+      "n_alignments": 2,
       "basis": "holdout_backtest",
-      "describe": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes. Basis: walk-forward backtest, holdout split 2024-01-01..2026-12-18. Live ledger: 1 of 20 origin dates needed to decide alone.",
+      "describe": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes. Basis: walk-forward backtest, holdout split 2024-01-01..2026-12-18. Live ledger: 2 of 20 origin dates needed to decide alone.",
       "notes": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes"
     },
     "sell_shock": {
@@ -166,55 +166,55 @@
     }
   },
   "disclaimer": "SIMULATED. One baseline path next to the realized window, for the eye only. Trust comes from scored ensembles against naive references, not from this picture. Not a forecast of market prices.",
-  "generated_at": "2026-12-21T03:08:43.221255+00:00",
+  "generated_at": "2026-12-28T01:04:23.925515+00:00",
   "skill": {
     "decided_by": "holdout_backtest",
     "live": {
       "scenario_class": "baseline",
       "model": "sim_v2_grounded",
       "recommendation": "DO_NOT_USE",
-      "reason": "decided by realized_vol: insufficient evidence: 1 origin dates, need 20",
+      "reason": "decided by realized_vol: insufficient evidence: 2 origin dates, need 20",
       "targets": {
         "realized_vol": {
           "target": "realized_vol",
           "recommendation": "DO_NOT_USE",
-          "reason": "insufficient evidence: 1 origin dates, need 20",
-          "n_dates": 1,
-          "mean_crps": 0.05885150000000001,
+          "reason": "insufficient evidence: 2 origin dates, need 20",
+          "n_dates": 2,
+          "mean_crps": 0.049403625,
           "coverage80": 1.0,
           "best_reference": "gbm_trailing",
-          "skill_vs_best_reference": -0.6011290596837273,
+          "skill_vs_best_reference": 0.2146624011445376,
           "p_better": null,
           "p_worse": null
         },
         "max_drawdown": {
           "target": "max_drawdown",
           "recommendation": "DO_NOT_USE",
-          "reason": "insufficient evidence: 1 origin dates, need 20",
-          "n_dates": 1,
-          "mean_crps": 0.01591625,
+          "reason": "insufficient evidence: 2 origin dates, need 20",
+          "n_dates": 2,
+          "mean_crps": 0.015680125,
           "coverage80": 1.0,
           "best_reference": "gbm_trailing",
-          "skill_vs_best_reference": -0.4621179064373149,
+          "skill_vs_best_reference": -0.2777155312907431,
           "p_better": null,
           "p_worse": null
         },
         "terminal_return": {
           "target": "terminal_return",
           "recommendation": "DO_NOT_USE",
-          "reason": "insufficient evidence: 1 origin dates, need 20",
-          "n_dates": 1,
-          "mean_crps": 0.01916725,
+          "reason": "insufficient evidence: 2 origin dates, need 20",
+          "n_dates": 2,
+          "mean_crps": 0.021443875,
           "coverage80": 1.0,
           "best_reference": "climatology",
-          "skill_vs_best_reference": 0.11328414137675791,
+          "skill_vs_best_reference": 0.07993349601780575,
           "p_better": null,
           "p_worse": null
         }
       },
       "evidence": "live weekly ledger (overlapping windows, Newey-West lag 3)"
     },
-    "live_origin_dates": 1,
+    "live_origin_dates": 2,
     "holdout_backtest": {
       "scenario_class": "baseline",
       "model": "sim_v2_grounded",
@@ -266,505 +266,514 @@
     }
   },
   "forecast": {
-    "origin": "2026-11-19",
-    "window_end": "2026-12-18",
+    "origin": "2026-11-25",
+    "window_end": "2026-12-24",
     "horizon": 20,
     "members": 50,
     "tickers": {
       "AAPL": {
-        "origin": "2026-11-19",
-        "window_end": "2026-12-18",
-        "grounded_vol_daily": 0.017614,
+        "origin": "2026-11-25",
+        "window_end": "2026-12-24",
+        "grounded_vol_daily": 0.018063,
         "models": {
           "climatology": {
             "realized_vol": {
-              "crps": 0.016799,
+              "crps": 0.024846,
               "covered": true,
-              "pit": 0.4216,
-              "observed": 0.230663,
-              "ens_lo": 0.145986,
-              "ens_median": 0.243526,
-              "ens_hi": 0.34756
+              "pit": 0.3235,
+              "observed": 0.210352,
+              "ens_lo": 0.146066,
+              "ens_median": 0.255339,
+              "ens_hi": 0.323787
             },
             "max_drawdown": {
-              "crps": 0.021128,
+              "crps": 0.022747,
               "covered": true,
-              "pit": 0.1863,
+              "pit": 0.1471,
               "observed": -0.089167,
-              "ens_lo": -0.123348,
-              "ens_median": -0.051372,
-              "ens_hi": -0.02054
+              "ens_lo": -0.112821,
+              "ens_median": -0.049562,
+              "ens_hi": -0.023086
             },
             "terminal_return": {
-              "crps": 0.03926,
+              "crps": 0.033572,
               "covered": true,
               "pit": 0.2451,
-              "observed": -0.033338,
-              "ens_lo": -0.066194,
-              "ens_median": 0.037128,
-              "ens_hi": 0.099373
+              "observed": -0.028266,
+              "ens_lo": -0.075826,
+              "ens_median": 0.024895,
+              "ens_hi": 0.094642
             }
           },
           "gbm_trailing": {
             "realized_vol": {
-              "crps": 0.025917,
-              "covered": true,
-              "pit": 0.1471,
-              "observed": 0.230663,
-              "ens_lo": 0.226528,
-              "ens_median": 0.272876,
-              "ens_hi": 0.32121
+              "crps": 0.046561,
+              "covered": false,
+              "pit": 0.049,
+              "observed": 0.210352,
+              "ens_lo": 0.231048,
+              "ens_median": 0.276154,
+              "ens_hi": 0.342357
             },
             "max_drawdown": {
-              "crps": 0.011564,
+              "crps": 0.010794,
               "covered": true,
-              "pit": 0.3627,
+              "pit": 0.3235,
               "observed": -0.089167,
-              "ens_lo": -0.126606,
-              "ens_median": -0.071078,
-              "ens_hi": -0.032538
+              "ens_lo": -0.109656,
+              "ens_median": -0.072191,
+              "ens_hi": -0.038906
             },
             "terminal_return": {
-              "crps": 0.026038,
+              "crps": 0.019893,
               "covered": true,
-              "pit": 0.3431,
-              "observed": -0.033338,
-              "ens_lo": -0.106598,
-              "ens_median": 0.002719,
-              "ens_hi": 0.088746
+              "pit": 0.3627,
+              "observed": -0.028266,
+              "ens_lo": -0.076298,
+              "ens_median": 0.001816,
+              "ens_hi": 0.07493
             }
           },
           "gbm_grounded": {
             "realized_vol": {
-              "crps": 0.028856,
+              "crps": 0.04357,
               "covered": false,
-              "pit": 0.1078,
-              "observed": 0.230663,
-              "ens_lo": 0.234064,
-              "ens_median": 0.269003,
-              "ens_hi": 0.332219
+              "pit": 0.0882,
+              "observed": 0.210352,
+              "ens_lo": 0.220866,
+              "ens_median": 0.2732,
+              "ens_hi": 0.348603
             },
             "max_drawdown": {
-              "crps": 0.012826,
+              "crps": 0.011724,
               "covered": true,
-              "pit": 0.2647,
+              "pit": 0.3627,
               "observed": -0.089167,
-              "ens_lo": -0.123978,
-              "ens_median": -0.067994,
-              "ens_hi": -0.031257
+              "ens_lo": -0.123248,
+              "ens_median": -0.06997,
+              "ens_hi": -0.03644
             },
             "terminal_return": {
-              "crps": 0.029287,
+              "crps": 0.022316,
               "covered": true,
-              "pit": 0.3235,
-              "observed": -0.033338,
-              "ens_lo": -0.099761,
-              "ens_median": 0.014294,
-              "ens_hi": 0.12193
+              "pit": 0.402,
+              "observed": -0.028266,
+              "ens_lo": -0.093599,
+              "ens_median": 0.000591,
+              "ens_hi": 0.111501
             }
           },
           "sim_v2_grounded": {
             "realized_vol": {
-              "crps": 0.036414,
+              "crps": 0.035375,
               "covered": true,
-              "pit": 0.5784,
-              "observed": 0.230663,
-              "ens_lo": 0.083199,
-              "ens_median": 0.211007,
-              "ens_hi": 0.50026
+              "pit": 0.5,
+              "observed": 0.210352,
+              "ens_lo": 0.085269,
+              "ens_median": 0.216393,
+              "ens_hi": 0.512986
             },
             "max_drawdown": {
-              "crps": 0.018338,
+              "crps": 0.017966,
               "covered": true,
               "pit": 0.2255,
               "observed": -0.089167,
-              "ens_lo": -0.153368,
-              "ens_median": -0.061925,
-              "ens_hi": -0.017857
+              "ens_lo": -0.157001,
+              "ens_median": -0.05922,
+              "ens_hi": -0.018311
             },
             "terminal_return": {
-              "crps": 0.018218,
+              "crps": 0.017,
               "covered": true,
-              "pit": 0.3235,
-              "observed": -0.033338,
-              "ens_lo": -0.079141,
-              "ens_median": -0.012408,
-              "ens_hi": 0.076376
+              "pit": 0.3824,
+              "observed": -0.028266,
+              "ens_lo": -0.08118,
+              "ens_median": -0.012736,
+              "ens_hi": 0.078343
             }
           }
         }
       },
       "IWM": {
-        "origin": "2026-11-19",
-        "window_end": "2026-12-18",
-        "grounded_vol_daily": 0.01513,
+        "origin": "2026-11-25",
+        "window_end": "2026-12-24",
+        "grounded_vol_daily": 0.016812,
         "models": {
           "climatology": {
             "realized_vol": {
-              "crps": 0.046083,
-              "covered": false,
-              "pit": 0.9314,
-              "observed": 0.255239,
-              "ens_lo": 0.127786,
-              "ens_median": 0.190428,
-              "ens_hi": 0.238689
+              "crps": 0.013649,
+              "covered": true,
+              "pit": 0.5196,
+              "observed": 0.195428,
+              "ens_lo": 0.132263,
+              "ens_median": 0.192303,
+              "ens_hi": 0.25497
             },
             "max_drawdown": {
-              "crps": 0.026913,
-              "covered": false,
-              "pit": 0.1078,
+              "crps": 0.019056,
+              "covered": true,
+              "pit": 0.1863,
               "observed": -0.073654,
-              "ens_lo": -0.059199,
-              "ens_median": -0.035362,
-              "ens_hi": -0.022554
+              "ens_lo": -0.094205,
+              "ens_median": -0.040253,
+              "ens_hi": -0.02502
             },
             "terminal_return": {
-              "crps": 0.01325,
+              "crps": 0.013475,
               "covered": true,
-              "pit": 0.4216,
-              "observed": 0.009755,
-              "ens_lo": -0.050901,
-              "ens_median": 0.021973,
-              "ens_hi": 0.070881
+              "pit": 0.3824,
+              "observed": -0.00298,
+              "ens_lo": -0.063665,
+              "ens_median": 0.008783,
+              "ens_hi": 0.062018
             }
           },
           "gbm_trailing": {
             "realized_vol": {
-              "crps": 0.01258,
-              "covered": true,
-              "pit": 0.2843,
-              "observed": 0.255239,
-              "ens_lo": 0.213523,
-              "ens_median": 0.275057,
-              "ens_hi": 0.318741
+              "crps": 0.086263,
+              "covered": false,
+              "pit": 0.0098,
+              "observed": 0.195428,
+              "ens_lo": 0.251338,
+              "ens_median": 0.312394,
+              "ens_hi": 0.37895
             },
             "max_drawdown": {
-              "crps": 0.008196,
-              "covered": true,
-              "pit": 0.3431,
-              "observed": -0.073654,
-              "ens_lo": -0.114124,
-              "ens_median": -0.063072,
-              "ens_hi": -0.032716
-            },
-            "terminal_return": {
-              "crps": 0.016101,
+              "crps": 0.011111,
               "covered": true,
               "pit": 0.5588,
-              "observed": 0.009755,
-              "ens_lo": -0.085137,
-              "ens_median": -2.7e-05,
-              "ens_hi": 0.104872
+              "observed": -0.073654,
+              "ens_lo": -0.142869,
+              "ens_median": -0.081563,
+              "ens_hi": -0.042935
+            },
+            "terminal_return": {
+              "crps": 0.019459,
+              "covered": true,
+              "pit": 0.5588,
+              "observed": -0.00298,
+              "ens_lo": -0.12437,
+              "ens_median": -0.020364,
+              "ens_hi": 0.10946
             }
           },
           "gbm_grounded": {
             "realized_vol": {
-              "crps": 0.013304,
-              "covered": true,
-              "pit": 0.7353,
-              "observed": 0.255239,
-              "ens_lo": 0.187533,
-              "ens_median": 0.232031,
-              "ens_hi": 0.274656
+              "crps": 0.043975,
+              "covered": false,
+              "pit": 0.049,
+              "observed": 0.195428,
+              "ens_lo": 0.21368,
+              "ens_median": 0.257925,
+              "ens_hi": 0.312122
             },
             "max_drawdown": {
-              "crps": 0.008812,
+              "crps": 0.009113,
               "covered": true,
-              "pit": 0.4216,
+              "pit": 0.3431,
               "observed": -0.073654,
-              "ens_lo": -0.132127,
-              "ens_median": -0.069129,
-              "ens_hi": -0.030227
+              "ens_lo": -0.117896,
+              "ens_median": -0.057616,
+              "ens_hi": -0.033949
             },
             "terminal_return": {
-              "crps": 0.021587,
+              "crps": 0.01727,
               "covered": true,
-              "pit": 0.598,
-              "observed": 0.009755,
-              "ens_lo": -0.10849,
-              "ens_median": -0.009633,
-              "ens_hi": 0.088307
+              "pit": 0.402,
+              "observed": -0.00298,
+              "ens_lo": -0.085672,
+              "ens_median": 0.010552,
+              "ens_hi": 0.084867
             }
           },
           "sim_v2_grounded": {
             "realized_vol": {
-              "crps": 0.048742,
+              "crps": 0.029525,
               "covered": true,
-              "pit": 0.7549,
-              "observed": 0.255239,
-              "ens_lo": 0.07012,
-              "ens_median": 0.16402,
-              "ens_hi": 0.382347
+              "pit": 0.5784,
+              "observed": 0.195428,
+              "ens_lo": 0.078044,
+              "ens_median": 0.181797,
+              "ens_hi": 0.425398
             },
             "max_drawdown": {
-              "crps": 0.017897,
+              "crps": 0.015236,
               "covered": true,
-              "pit": 0.2255,
+              "pit": 0.2451,
               "observed": -0.073654,
-              "ens_lo": -0.101776,
-              "ens_median": -0.042202,
-              "ens_hi": -0.019395
+              "ens_lo": -0.112535,
+              "ens_median": -0.047807,
+              "ens_hi": -0.021371
             },
             "terminal_return": {
-              "crps": 0.014077,
+              "crps": 0.013653,
               "covered": true,
-              "pit": 0.6176,
-              "observed": 0.009755,
-              "ens_lo": -0.054207,
-              "ens_median": -0.006499,
-              "ens_hi": 0.125599
+              "pit": 0.5196,
+              "observed": -0.00298,
+              "ens_lo": -0.060297,
+              "ens_median": -0.007229,
+              "ens_hi": 0.139707
             }
           }
         }
       },
       "QQQ": {
-        "origin": "2026-11-19",
-        "window_end": "2026-12-18",
-        "grounded_vol_daily": 0.01884,
+        "origin": "2026-11-25",
+        "window_end": "2026-12-24",
+        "grounded_vol_daily": 0.023715,
         "models": {
           "climatology": {
             "realized_vol": {
-              "crps": 0.202221,
-              "covered": false,
-              "pit": 0.951,
-              "observed": 0.440895,
-              "ens_lo": 0.127718,
-              "ens_median": 0.174145,
-              "ens_hi": 0.349352
+              "crps": 0.069734,
+              "covered": true,
+              "pit": 0.8333,
+              "observed": 0.292169,
+              "ens_lo": 0.131204,
+              "ens_median": 0.17571,
+              "ens_hi": 0.34201
             },
             "max_drawdown": {
-              "crps": 0.01456,
+              "crps": 0.014317,
               "covered": true,
-              "pit": 0.2451,
+              "pit": 0.2647,
               "observed": -0.067886,
-              "ens_lo": -0.124005,
-              "ens_median": -0.045143,
-              "ens_hi": -0.013962
+              "ens_lo": -0.100036,
+              "ens_median": -0.040713,
+              "ens_hi": -0.016185
             },
             "terminal_return": {
-              "crps": 0.025087,
+              "crps": 0.038424,
               "covered": true,
-              "pit": 0.7941,
-              "observed": 0.049688,
-              "ens_lo": -0.079676,
-              "ens_median": 0.010187,
-              "ens_hi": 0.056417
+              "pit": 0.8725,
+              "observed": 0.071389,
+              "ens_lo": -0.041857,
+              "ens_median": 0.013322,
+              "ens_hi": 0.085422
             }
           },
           "gbm_trailing": {
             "realized_vol": {
-              "crps": 0.064699,
+              "crps": 0.141173,
               "covered": false,
-              "pit": 0.9118,
-              "observed": 0.440895,
-              "ens_lo": 0.281036,
-              "ens_median": 0.345387,
-              "ens_hi": 0.426491
+              "pit": 0.0098,
+              "observed": 0.292169,
+              "ens_lo": 0.390864,
+              "ens_median": 0.463287,
+              "ens_hi": 0.56429
             },
             "max_drawdown": {
-              "crps": 0.016707,
+              "crps": 0.02132,
               "covered": true,
-              "pit": 0.7745,
+              "pit": 0.7941,
               "observed": -0.067886,
-              "ens_lo": -0.169956,
-              "ens_median": -0.090842,
-              "ens_hi": -0.046142
+              "ens_lo": -0.182991,
+              "ens_median": -0.09921,
+              "ens_hi": -0.042826
             },
             "terminal_return": {
-              "crps": 0.034697,
+              "crps": 0.039243,
               "covered": true,
-              "pit": 0.6569,
-              "observed": 0.049688,
-              "ens_lo": -0.12914,
-              "ens_median": -0.009533,
-              "ens_hi": 0.106053
+              "pit": 0.6765,
+              "observed": 0.071389,
+              "ens_lo": -0.128153,
+              "ens_median": 0.021147,
+              "ens_hi": 0.198995
             }
           },
           "gbm_grounded": {
             "realized_vol": {
-              "crps": 0.115333,
+              "crps": 0.051157,
               "covered": false,
-              "pit": 0.9902,
-              "observed": 0.440895,
-              "ens_lo": 0.243918,
-              "ens_median": 0.295787,
-              "ens_hi": 0.358163
+              "pit": 0.1078,
+              "observed": 0.292169,
+              "ens_lo": 0.299613,
+              "ens_median": 0.36966,
+              "ens_hi": 0.446681
             },
             "max_drawdown": {
-              "crps": 0.008973,
+              "crps": 0.015951,
               "covered": true,
-              "pit": 0.5784,
+              "pit": 0.7353,
               "observed": -0.067886,
-              "ens_lo": -0.136029,
-              "ens_median": -0.074223,
-              "ens_hi": -0.030561
+              "ens_lo": -0.162239,
+              "ens_median": -0.085874,
+              "ens_hi": -0.045605
             },
             "terminal_return": {
-              "crps": 0.03433,
+              "crps": 0.044767,
               "covered": true,
-              "pit": 0.6961,
-              "observed": 0.049688,
-              "ens_lo": -0.108908,
-              "ens_median": -0.006423,
-              "ens_hi": 0.138022
+              "pit": 0.8137,
+              "observed": 0.071389,
+              "ens_lo": -0.1204,
+              "ens_median": 0.007126,
+              "ens_hi": 0.101212
             }
           },
           "sim_v2_grounded": {
             "realized_vol": {
-              "crps": 0.096515,
-              "covered": true,
-              "pit": 0.7549,
-              "observed": 0.440895,
-              "ens_lo": 0.121676,
-              "ens_median": 0.266085,
-              "ens_hi": 0.590533
-            },
-            "max_drawdown": {
-              "crps": 0.013347,
+              "crps": 0.053365,
               "covered": true,
               "pit": 0.4608,
+              "observed": 0.292169,
+              "ens_lo": 0.153163,
+              "ens_median": 0.332063,
+              "ens_hi": 0.738663
+            },
+            "max_drawdown": {
+              "crps": 0.01537,
+              "covered": true,
+              "pit": 0.5196,
               "observed": -0.067886,
-              "ens_lo": -0.151302,
-              "ens_median": -0.060836,
-              "ens_hi": -0.022027
+              "ens_lo": -0.186853,
+              "ens_median": -0.075966,
+              "ens_hi": -0.027648
             },
             "terminal_return": {
-              "crps": 0.029444,
+              "crps": 0.04353,
               "covered": true,
-              "pit": 0.7941,
-              "observed": 0.049688,
-              "ens_lo": -0.073992,
-              "ens_median": 0.002619,
-              "ens_hi": 0.078428
+              "pit": 0.8137,
+              "observed": 0.071389,
+              "ens_lo": -0.093315,
+              "ens_median": 0.003307,
+              "ens_hi": 0.089938
             }
           }
         }
       },
       "SPY": {
-        "origin": "2026-11-19",
-        "window_end": "2026-12-18",
-        "grounded_vol_daily": 0.012947,
+        "origin": "2026-11-25",
+        "window_end": "2026-12-24",
+        "grounded_vol_daily": 0.016085,
         "models": {
           "climatology": {
             "realized_vol": {
-              "crps": 0.120392,
+              "crps": 0.049448,
               "covered": false,
-              "pit": 0.9314,
-              "observed": 0.298253,
-              "ens_lo": 0.089887,
-              "ens_median": 0.132005,
-              "ens_hi": 0.223746
+              "pit": 0.9118,
+              "observed": 0.209604,
+              "ens_lo": 0.096797,
+              "ens_median": 0.132577,
+              "ens_hi": 0.201922
             },
             "max_drawdown": {
-              "crps": 0.025604,
+              "crps": 0.025129,
               "covered": false,
               "pit": 0.0686,
               "observed": -0.068468,
-              "ens_lo": -0.056345,
-              "ens_median": -0.026123,
-              "ens_hi": -0.013315
+              "ens_lo": -0.057872,
+              "ens_median": -0.029846,
+              "ens_hi": -0.015685
             },
             "terminal_return": {
-              "crps": 0.008867,
+              "crps": 0.01452,
               "covered": true,
-              "pit": 0.5196,
-              "observed": 0.015964,
-              "ens_lo": -0.049041,
-              "ens_median": 0.013566,
-              "ens_hi": 0.064196
+              "pit": 0.7745,
+              "observed": 0.032304,
+              "ens_lo": -0.036728,
+              "ens_median": 0.008025,
+              "ens_hi": 0.040313
             }
           },
           "gbm_trailing": {
             "realized_vol": {
-              "crps": 0.043829,
+              "crps": 0.082238,
               "covered": false,
-              "pit": 0.9314,
-              "observed": 0.298253,
-              "ens_lo": 0.183968,
-              "ens_median": 0.238357,
-              "ens_hi": 0.287392
+              "pit": 0.0098,
+              "observed": 0.209604,
+              "ens_lo": 0.261543,
+              "ens_median": 0.31676,
+              "ens_hi": 0.389727
             },
             "max_drawdown": {
-              "crps": 0.007076,
+              "crps": 0.011408,
               "covered": true,
-              "pit": 0.4216,
+              "pit": 0.6176,
               "observed": -0.068468,
-              "ens_lo": -0.102692,
-              "ens_median": -0.062967,
-              "ens_hi": -0.027956
+              "ens_lo": -0.148439,
+              "ens_median": -0.080033,
+              "ens_hi": -0.046012
             },
             "terminal_return": {
-              "crps": 0.015079,
+              "crps": 0.032422,
               "covered": true,
-              "pit": 0.5392,
-              "observed": 0.015964,
-              "ens_lo": -0.068155,
-              "ens_median": 0.006665,
-              "ens_hi": 0.074478
+              "pit": 0.6176,
+              "observed": 0.032304,
+              "ens_lo": -0.107053,
+              "ens_median": -0.022812,
+              "ens_hi": 0.098194
             }
           },
           "gbm_grounded": {
             "realized_vol": {
-              "crps": 0.076567,
-              "covered": false,
-              "pit": 0.9902,
-              "observed": 0.298253,
-              "ens_lo": 0.14966,
-              "ens_median": 0.196429,
-              "ens_hi": 0.249742
+              "crps": 0.02098,
+              "covered": true,
+              "pit": 0.2255,
+              "observed": 0.209604,
+              "ens_lo": 0.1966,
+              "ens_median": 0.248835,
+              "ens_hi": 0.303753
             },
             "max_drawdown": {
-              "crps": 0.010038,
+              "crps": 0.008615,
               "covered": true,
-              "pit": 0.3039,
+              "pit": 0.4216,
               "observed": -0.068468,
-              "ens_lo": -0.088286,
-              "ens_median": -0.050826,
-              "ens_hi": -0.025648
+              "ens_lo": -0.106709,
+              "ens_median": -0.061571,
+              "ens_hi": -0.023736
             },
             "terminal_return": {
-              "crps": 0.017471,
+              "crps": 0.022272,
               "covered": true,
-              "pit": 0.598,
-              "observed": 0.015964,
-              "ens_lo": -0.069621,
-              "ens_median": -0.007386,
-              "ens_hi": 0.075652
+              "pit": 0.7157,
+              "observed": 0.032304,
+              "ens_lo": -0.09142,
+              "ens_median": -0.003533,
+              "ens_hi": 0.113086
             }
           },
           "sim_v2_grounded": {
             "realized_vol": {
-              "crps": 0.053735,
+              "crps": 0.041558,
               "covered": true,
-              "pit": 0.7549,
-              "observed": 0.298253,
-              "ens_lo": 0.091819,
-              "ens_median": 0.209095,
-              "ens_hi": 0.408625
+              "pit": 0.3627,
+              "observed": 0.209604,
+              "ens_lo": 0.113502,
+              "ens_median": 0.252135,
+              "ens_hi": 0.506816
             },
             "max_drawdown": {
-              "crps": 0.014083,
+              "crps": 0.013204,
               "covered": true,
-              "pit": 0.3431,
+              "pit": 0.4216,
               "observed": -0.068468,
-              "ens_lo": -0.152717,
-              "ens_median": -0.047143,
-              "ens_hi": -0.018052
+              "ens_lo": -0.186601,
+              "ens_median": -0.058318,
+              "ens_hi": -0.022303
             },
             "terminal_return": {
-              "crps": 0.01493,
+              "crps": 0.020699,
               "covered": true,
-              "pit": 0.5588,
-              "observed": 0.015964,
-              "ens_lo": -0.125315,
-              "ens_median": 0.002756,
-              "ens_hi": 0.089653
+              "pit": 0.6961,
+              "observed": 0.032304,
+              "ens_lo": -0.156214,
+              "ens_median": 0.003499,
+              "ens_hi": 0.111728
             }
           }
         }
       }
     }
   },
-  "accumulation_week": "2026-W52",
-  "jev_relevance": {}
+  "accumulation_week": "2026-W53",
+  "jev_relevance": {
+    "sell_shock": 0.27,
+    "volatility_spike": 0.20666666666666667,
+    "rate_shock": 0.2966666666666667,
+    "earn_gap_down": 0.15333333333333335,
+    "earn_gap_snapback": 0.20666666666666667,
+    "sector_flash": 0.19666666666666666,
+    "macro_slide": 0.3133333333333333
+  },
+  "jev_note": "Jev scores are a weak signal for attention only, not evidence. Trust scores come from the empirical alignment ledger."
 }

@@ -1,18 +1,18 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-21T03:08:42.841943+00:00",
-  "week": "2026-W52",
-  "n_records": 78,
-  "n_forecast_records": 1,
+  "generated_at": "2026-12-28T01:04:23.068733+00:00",
+  "week": "2026-W53",
+  "n_records": 79,
+  "n_forecast_records": 2,
   "classes": {
     "baseline": {
       "scenario_class": "baseline",
       "recommendation": "DO_NOT_USE",
       "score": 0.007477068314501789,
       "score_meaning": "CRPS skill on max drawdown vs the best naive reference (0 = tie)",
-      "n_alignments": 1,
+      "n_alignments": 2,
       "basis": "holdout_backtest",
-      "describe": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes. Basis: walk-forward backtest, holdout split 2024-01-01..2026-12-18. Live ledger: 1 of 20 origin dates needed to decide alone.",
+      "describe": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes. Basis: walk-forward backtest, holdout split 2024-01-01..2026-12-18. Live ledger: 2 of 20 origin dates needed to decide alone.",
       "notes": "decided by realized_vol: miscalibrated: 80% interval covered 96% of outcomes"
     },
     "sell_shock": {
@@ -99,48 +99,48 @@
       "scenario_class": "baseline",
       "model": "sim_v2_grounded",
       "recommendation": "DO_NOT_USE",
-      "reason": "decided by realized_vol: insufficient evidence: 1 origin dates, need 20",
+      "reason": "decided by realized_vol: insufficient evidence: 2 origin dates, need 20",
       "targets": {
         "realized_vol": {
           "target": "realized_vol",
           "recommendation": "DO_NOT_USE",
-          "reason": "insufficient evidence: 1 origin dates, need 20",
-          "n_dates": 1,
-          "mean_crps": 0.05885150000000001,
+          "reason": "insufficient evidence: 2 origin dates, need 20",
+          "n_dates": 2,
+          "mean_crps": 0.049403625,
           "coverage80": 1.0,
           "best_reference": "gbm_trailing",
-          "skill_vs_best_reference": -0.6011290596837273,
+          "skill_vs_best_reference": 0.2146624011445376,
           "p_better": null,
           "p_worse": null
         },
         "max_drawdown": {
           "target": "max_drawdown",
           "recommendation": "DO_NOT_USE",
-          "reason": "insufficient evidence: 1 origin dates, need 20",
-          "n_dates": 1,
-          "mean_crps": 0.01591625,
+          "reason": "insufficient evidence: 2 origin dates, need 20",
+          "n_dates": 2,
+          "mean_crps": 0.015680125,
           "coverage80": 1.0,
           "best_reference": "gbm_trailing",
-          "skill_vs_best_reference": -0.4621179064373149,
+          "skill_vs_best_reference": -0.2777155312907431,
           "p_better": null,
           "p_worse": null
         },
         "terminal_return": {
           "target": "terminal_return",
           "recommendation": "DO_NOT_USE",
-          "reason": "insufficient evidence: 1 origin dates, need 20",
-          "n_dates": 1,
-          "mean_crps": 0.01916725,
+          "reason": "insufficient evidence: 2 origin dates, need 20",
+          "n_dates": 2,
+          "mean_crps": 0.021443875,
           "coverage80": 1.0,
           "best_reference": "climatology",
-          "skill_vs_best_reference": 0.11328414137675791,
+          "skill_vs_best_reference": 0.07993349601780575,
           "p_better": null,
           "p_worse": null
         }
       },
       "evidence": "live weekly ledger (overlapping windows, Newey-West lag 3)"
     },
-    "live_origin_dates": 1,
+    "live_origin_dates": 2,
     "holdout_backtest": {
       "scenario_class": "baseline",
       "model": "sim_v2_grounded",
